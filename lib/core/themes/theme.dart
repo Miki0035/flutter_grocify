@@ -28,11 +28,12 @@ class GrocifyTheme {
     scaffoldBackgroundColor: GrocifyDarkColors.background,
     colorScheme: const ColorScheme.dark(
       primary: GrocifyDarkColors.primary,
-      onPrimary: GrocifyDarkColors.buttonText,
-      secondary: GrocifyDarkColors.primaryLight,
+      onPrimary: GrocifyDarkColors.onPrimary,
+      // secondary: GrocifyDarkColors.primaryLight,
       surface: GrocifyDarkColors.surface,
-      error: GrocifyDarkColors.error,
-      onSurface: GrocifyDarkColors.textPrimary,
+      // error: GrocifyDarkColors.error,
+      onSurface: GrocifyDarkColors.onSurface,
+      outlineVariant: GrocifyDarkColors.border,
     ),
     bottomNavigationBarTheme:
         GBottomNavigationBarTheme.darkBottomNavigationBarTheme,

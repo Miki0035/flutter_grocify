@@ -11,13 +11,11 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scaffoldBgColor = Theme.of(context).colorScheme.primary;
     final lowerSectionBgColor = Theme.of(context).colorScheme.surface;
-    final onPrimaryTextColor = Theme.of(context).colorScheme.onPrimary;
-    final onSurfaceTextColor = Theme.of(context).colorScheme.onSurface;
+    final borderColor = Theme.of(context).colorScheme.outlineVariant;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return Scaffold(
-      backgroundColor: scaffoldBgColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -28,12 +26,12 @@ class LoginScreen extends StatelessWidget {
                   Text(
                     'Grocify App',
                     textAlign: .center,
-                    style: TextStyle(fontSize: 32, color: onPrimaryTextColor),
+                    style: TextStyle(fontSize: 32, color: onSurface),
                   ),
                   Text(
                     'Plan smarter. Shope happier than ever before.',
                     textAlign: .center,
-                    style: TextStyle(color: onPrimaryTextColor),
+                    style: TextStyle(color: onSurface),
                   ),
 
                   SizedBox(height: 12),
@@ -42,9 +40,8 @@ class LoginScreen extends StatelessWidget {
                     height: 280,
                     padding: .all(10),
                     decoration: BoxDecoration(
-                      border: Border.all(
-                        color: GrocifyBrand.greenSoft.withValues(alpha: 0.3),
-                      ),
+                      color: Colors.white12,
+                      border: Border.all(color: borderColor),
                       borderRadius: .circular(20),
                     ),
                     child: Image.asset(GImages.loginBanner, fit: .contain),
@@ -79,10 +76,7 @@ class LoginScreen extends StatelessWidget {
                           ),
                           child: Text(
                             'Welcome Back'.toUpperCase(),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: onSurfaceTextColor,
-                            ),
+                            style: TextStyle(fontSize: 12, color: onSurface),
                           ),
                         ),
                       ),
@@ -125,10 +119,7 @@ class LoginScreen extends StatelessWidget {
                       SizedBox(height: 12),
                       Text(
                         'By continuing, you agree to our Terms and Privacy Policy.',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: onSurfaceTextColor,
-                        ),
+                        style: TextStyle(fontSize: 12, color: onSurface),
                       ),
                     ],
                   ),
