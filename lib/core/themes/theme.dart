@@ -14,7 +14,7 @@ class GrocifyTheme {
       onPrimary: GrocifyLightColors.background,
       // secondary: GrocifyLightColors.primaryLight,
       surface: GrocifyLightColors.surface,
-      onSurface: GrocifyLightColors.black,
+      onSurface: GrocifyBrand.black,
       // error: GrocifyLightColors.error,
       outlineVariant: GrocifyLightColors.border,
     ),
@@ -28,7 +28,7 @@ class GrocifyTheme {
     scaffoldBackgroundColor: GrocifyDarkColors.background,
     colorScheme: const ColorScheme.dark(
       primary: GrocifyDarkColors.primary,
-      onPrimary: GrocifyDarkColors.onPrimary,
+      onPrimary: GrocifyBrand.black,
       // secondary: GrocifyDarkColors.primaryLight,
       surface: GrocifyDarkColors.surface,
       onSurface: GrocifyDarkColors.onSurface,

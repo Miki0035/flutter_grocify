@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/features/list/presentation/widgets/add_remove_button.dart';
 import 'package:grocify/core/common/widgets/chip.dart';
@@ -11,19 +12,18 @@ class GItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderColor = Theme.of(context).colorScheme.outlineVariant;
-    final backgroundColor = Theme.of(context).colorScheme.surface;
-    final chipTextColor = Theme.of(context).colorScheme.primary;
-    final textColor = Theme.of(context).colorScheme.onSurface;
+    final surface = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return Container(
       padding: .symmetric(vertical: 18, horizontal: 14),
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: surface,
         border: .all(color: borderColor, width: 2),
         borderRadius: .circular(20),
       ),
       child: DefaultTextStyle(
-        style: TextStyle(color: textColor),
+        style: TextStyle(color: onSurface),
         child: Row(
           mainAxisAlignment: .spaceBetween,
           crossAxisAlignment: .start,
@@ -37,7 +37,7 @@ class GItemCard extends StatelessWidget {
                   height: 25,
                   decoration: BoxDecoration(
                     borderRadius: .circular(50),
-                    color: backgroundColor,
+                    color: surface,
                     border: .all(color: borderColor, width: 2),
                   ),
                 ),
@@ -69,7 +69,7 @@ class GItemCard extends StatelessWidget {
                       children: [
                         GAddRemoveIconButton(icon: Icons.remove),
                         SizedBox(width: 14),
-                        Text('2', style: TextStyle(fontWeight: .w700)),
+                        Text('12', style: TextStyle(fontWeight: .w700)),
                         SizedBox(width: 14),
 
                         GAddRemoveIconButton(icon: Icons.add),
@@ -85,13 +85,13 @@ class GItemCard extends StatelessWidget {
               crossAxisAlignment: .start,
               children: [
                 GChip(
-                  backgroundColor: Colors.red.shade50,
+                  backgroundColor: GrocifyBrand.lightRed,
                   child: Text(
                     "HIGH",
                     style: TextStyle(
-                      color: Colors.red,
-                      fontSize: GSize.fontXs,
-                      fontWeight: .w600,
+                      color: GrocifyBrand.darkRed,
+                      fontSize: GSize.fontSm,
+                      fontWeight: .w900,
                     ),
                   ),
                 ),
@@ -99,14 +99,16 @@ class GItemCard extends StatelessWidget {
                 SizedBox(width: 10),
 
                 IconButton(
-                  iconSize: 18,
+                  iconSize: GSize.iconMd,
+                  alignment: .center,
                   style: IconButton.styleFrom(
-                    backgroundColor: Colors.red.shade50,
-                    padding: .symmetric(vertical: 4, horizontal: 8),
+                    backgroundColor: GrocifyBrand.lightRed,
+                    foregroundColor: GrocifyBrand.darkRed,
+                    minimumSize: Size(32, 32),
                     shape: RoundedRectangleBorder(borderRadius: .circular(8)),
                   ),
                   onPressed: () {},
-                  icon: Icon(Icons.delete, color: Colors.red),
+                  icon: Icon(Icons.delete),
                 ),
               ],
             ),

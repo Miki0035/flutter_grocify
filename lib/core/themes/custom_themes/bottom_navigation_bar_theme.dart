@@ -11,7 +11,7 @@ abstract final class GBottomNavigationBarTheme {
       if (states.contains(WidgetState.selected)) {
         return IconThemeData(color: GrocifyLightColors.primary);
       }
-      return IconThemeData(color: GrocifyLightColors.black);
+      return IconThemeData(color: GrocifyBrand.black);
     }),
     labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((
       Set<WidgetState> states,
@@ -20,7 +20,7 @@ abstract final class GBottomNavigationBarTheme {
         return TextStyle(color: GrocifyLightColors.primary);
       }
 
-      return TextStyle(color: GrocifyLightColors.black);
+      return TextStyle(color: GrocifyBrand.black);
     }),
   );
 

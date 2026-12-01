@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:grocify/core/common/widgets/bottom_nav.dart';
-import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/images.dart';
 import 'package:grocify/features/auth/presentation/widgets/login_button.dart';
 
@@ -11,8 +10,8 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lowerSectionBgColor = Theme.of(context).colorScheme.surface;
-    final borderColor = Theme.of(context).colorScheme.outlineVariant;
+    final surface = Theme.of(context).colorScheme.surface;
+    final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
     final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return Scaffold(
@@ -41,7 +40,7 @@ class LoginScreen extends StatelessWidget {
                     padding: .all(10),
                     decoration: BoxDecoration(
                       color: Colors.white12,
-                      border: Border.all(color: borderColor),
+                      border: Border.all(color: outlineVariant),
                       borderRadius: .circular(20),
                     ),
                     child: Image.asset(GImages.loginBanner, fit: .contain),
@@ -59,7 +58,7 @@ class LoginScreen extends StatelessWidget {
                 ),
                 child: Container(
                   width: .infinity,
-                  decoration: BoxDecoration(color: lowerSectionBgColor),
+                  decoration: BoxDecoration(color: surface),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,
                     vertical: 12,
@@ -72,7 +71,7 @@ class LoginScreen extends StatelessWidget {
                         child: Container(
                           padding: .symmetric(vertical: 4, horizontal: 12),
                           decoration: BoxDecoration(
-                            color: GrocifyBrand.green.withValues(alpha: 0.2),
+                            color: outlineVariant,
                             borderRadius: .circular(100),
                           ),
                           child: Text(

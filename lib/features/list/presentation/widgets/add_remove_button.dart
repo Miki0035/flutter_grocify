@@ -8,21 +8,18 @@ class GAddRemoveIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = Theme.of(context).colorScheme.outlineVariant;
-    final borderColor = Theme.of(
-      context,
-    ).colorScheme.primary.withValues(alpha: 0.1);
+    final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: .all(8),
         decoration: BoxDecoration(
-          color: backgroundColor,
-          border: .all(color: borderColor),
+          border: .all(color: outlineVariant),
           borderRadius: .circular(12),
         ),
-        child: Icon(icon, color: backgroundColor, size: 14),
+        child: Icon(icon, color: onSurface, size: 14),
       ),
     );
   }

@@ -38,7 +38,7 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
           // DAIRY
           GInsightProgressIndicator(
             borderColor: borderColor,
-            primaryColor: GrocifyLightColors.progressBlue,
+            primaryColor: GrocifyBrand.progressBlue,
             type: 'Dairy',
             amount: '3',
             value: 0.5,
@@ -46,7 +46,7 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
           // PRODUCE
           GInsightProgressIndicator(
             borderColor: borderColor,
-            primaryColor: GrocifyLightColors.progressGreen,
+            primaryColor: GrocifyBrand.progressGreen,
             type: 'Produce',
             amount: '2',
             value: 0.3,
@@ -55,7 +55,7 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
           // SNACKS
           GInsightProgressIndicator(
             borderColor: borderColor,
-            primaryColor: GrocifyLightColors.progressPink,
+            primaryColor: GrocifyBrand.progressPink,
             type: 'Snacks',
             amount: '2',
             value: 0.7,
@@ -63,7 +63,7 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
           // PANTRY
           GInsightProgressIndicator(
             borderColor: borderColor,
-            primaryColor: GrocifyLightColors.progressPurple,
+            primaryColor: GrocifyBrand.progressPurple,
             type: 'Pantry',
             amount: '2',
             value: 0.6,
@@ -71,7 +71,7 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
           // BACKERY
           GInsightProgressIndicator(
             borderColor: borderColor,
-            primaryColor: GrocifyLightColors.progressAmber,
+            primaryColor: GrocifyBrand.progressAmber,
             type: 'Bakery',
             amount: '2',
             value: 0.3,

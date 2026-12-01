@@ -12,8 +12,8 @@ class GBannerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final primary = Theme.of(context).colorScheme.primary;
     final onPrimary = Theme.of(context).colorScheme.onPrimary;
-
     final progressBarColor = Theme.of(context).colorScheme.surface;
+
     return Container(
       width: .infinity,
       padding: .symmetric(horizontal: 14, vertical: 22),
