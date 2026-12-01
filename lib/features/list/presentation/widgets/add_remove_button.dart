@@ -22,7 +22,7 @@ class GAddRemoveIconButton extends StatelessWidget {
           border: .all(color: borderColor),
           borderRadius: .circular(12),
         ),
-        child: Icon(icon, color: Colors.black, size: 14),
+        child: Icon(icon, color: backgroundColor, size: 14),
       ),
     );
   }

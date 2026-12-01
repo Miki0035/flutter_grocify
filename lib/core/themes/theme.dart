@@ -11,11 +11,11 @@ class GrocifyTheme {
     scaffoldBackgroundColor: GrocifyLightColors.background,
     colorScheme: const ColorScheme.light(
       primary: GrocifyLightColors.primary,
-      onPrimary: GrocifyLightColors.surface,
+      onPrimary: GrocifyLightColors.background,
       // secondary: GrocifyLightColors.primaryLight,
       surface: GrocifyLightColors.surface,
-      // error: GrocifyLightColors.error,
       onSurface: GrocifyLightColors.black,
+      // error: GrocifyLightColors.error,
       outlineVariant: GrocifyLightColors.border,
     ),
     navigationBarTheme: GBottomNavigationBarTheme.lightBottomNavigationBarTheme,
@@ -31,11 +31,10 @@ class GrocifyTheme {
       onPrimary: GrocifyDarkColors.onPrimary,
       // secondary: GrocifyDarkColors.primaryLight,
       surface: GrocifyDarkColors.surface,
-      // error: GrocifyDarkColors.error,
       onSurface: GrocifyDarkColors.onSurface,
+      // error: GrocifyDarkColors.error,
       outlineVariant: GrocifyDarkColors.border,
     ),
-    bottomNavigationBarTheme:
-        GBottomNavigationBarTheme.darkBottomNavigationBarTheme,
+    navigationBarTheme: GBottomNavigationBarTheme.darkBottomNavigationBarTheme,
   );
 }

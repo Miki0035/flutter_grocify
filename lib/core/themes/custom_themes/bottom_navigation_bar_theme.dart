@@ -24,9 +24,25 @@ abstract final class GBottomNavigationBarTheme {
     }),
   );
 
-  static const darkBottomNavigationBarTheme = BottomNavigationBarThemeData(
+  static final darkBottomNavigationBarTheme = NavigationBarThemeData(
     backgroundColor: GrocifyDarkColors.background,
-    selectedIconTheme: IconThemeData(color: GrocifyBrand.greenLight),
-    unselectedIconTheme: IconThemeData(color: GrocifyLightColors.background),
+    indicatorColor: Colors.white12,
+    iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((
+      Set<WidgetState> states,
+    ) {
+      if (states.contains(WidgetState.selected)) {
+        return IconThemeData(color: GrocifyDarkColors.primary);
+      }
+      return IconThemeData(color: GrocifyDarkColors.onSurface);
+    }),
+    labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((
+      Set<WidgetState> states,
+    ) {
+      if (states.contains(WidgetState.selected)) {
+        return TextStyle(color: GrocifyDarkColors.onSurface);
+      }
+
+      return TextStyle(color: GrocifyDarkColors.onSurface);
+    }),
   );
 }

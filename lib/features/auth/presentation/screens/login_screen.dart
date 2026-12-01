@@ -50,6 +50,7 @@ class LoginScreen extends StatelessWidget {
               ),
             ),
 
+            // LOWER SECTION
             Expanded(
               child: ClipRRect(
                 borderRadius: .only(
@@ -86,7 +87,7 @@ class LoginScreen extends StatelessWidget {
                         child: Text(
                           'Choose a social provider and jump right into your personalized grocery experience.',
                           textAlign: .center,
-                          style: TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: 12, color: onSurface),
                         ),
                       ),
 
