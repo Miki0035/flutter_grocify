@@ -29,6 +29,12 @@ abstract final class GrocifyDarkColors {
   // Borders and dividers
   static const Color border = Color(0xFF263B30);
   static const Color divider = Color(0xFF263A32);
+
+  // Dark Icon Colors
+  static const Color darkRed = Color(0xFF542D2A);
+  static const Color lightRed = Color(0xFFFFCDD2);
+  static const Color greenSoft = Color(0xFFA7DBB9);
+  static const Color darkGreen = Color(0xFF244C37);
 }
 
 /// Grocify Light Theme
@@ -44,4 +50,10 @@ abstract final class GrocifyLightColors {
   // Borders and dividers
   static const Color border = Color(0xFFD3E9D9);
   static const Color divider = Color(0xFFE4F2E9);
+
+  // Light Icon Colors
+  static const Color darkRed = Color(0xFFF44336);
+  static const Color lightRed = Color(0xFFFFCDD2);
+  static const Color greenSoft = Color(0xFFD3F7E4);
+  static const Color darkGreen = Color(0xFF4CAF50);
 }

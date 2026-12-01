@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:grocify/core/common/widgets/bottom_nav.dart';
+import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/images.dart';
+import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/features/auth/presentation/widgets/login_button.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -13,39 +15,48 @@ class LoginScreen extends StatelessWidget {
     final surface = Theme.of(context).colorScheme.surface;
     final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
     final onSurface = Theme.of(context).colorScheme.onSurface;
+    final white = GrocifyBrand.white;
+    final scaffoldColor = Theme.of(context).brightness == Brightness.dark
+        ? GrocifyDarkColors.background
+        : Theme.of(context).colorScheme.primary;
 
     return Scaffold(
+      backgroundColor: scaffoldColor,
       body: SafeArea(
         child: Column(
           children: [
             Padding(
               padding: .all(24),
-              child: Column(
-                children: [
-                  Text(
-                    'Grocify App',
-                    textAlign: .center,
-                    style: TextStyle(fontSize: 32, color: onSurface),
-                  ),
-                  Text(
-                    'Plan smarter. Shope happier than ever before.',
-                    textAlign: .center,
-                    style: TextStyle(color: onSurface),
-                  ),
-
-                  SizedBox(height: 12),
-                  Container(
-                    width: 420,
-                    height: 280,
-                    padding: .all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.white12,
-                      border: Border.all(color: outlineVariant),
-                      borderRadius: .circular(20),
+              child: DefaultTextStyle(
+                style: TextStyle(color: white),
+                child: Column(
+                  children: [
+                    Text(
+                      'Grocify App',
+                      textAlign: .center,
+                      style: TextStyle(fontSize: GSize.fontXl * 1.3),
                     ),
-                    child: Image.asset(GImages.loginBanner, fit: .contain),
-                  ),
-                ],
+                    SizedBox(height: 8),
+
+                    Text(
+                      'Plan smarter. Shope happier than ever before.',
+                      textAlign: .center,
+                    ),
+
+                    SizedBox(height: 12),
+                    Container(
+                      width: 420,
+                      height: 280,
+                      padding: .all(10),
+                      decoration: BoxDecoration(
+                        color: Colors.white12,
+                        border: Border.all(color: outlineVariant),
+                        borderRadius: .circular(20),
+                      ),
+                      child: Image.asset(GImages.loginBanner, fit: .contain),
+                    ),
+                  ],
+                ),
               ),
             ),
 

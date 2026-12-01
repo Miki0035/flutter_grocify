@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
+import 'package:grocify/core/utils/severity_color.dart';
 import 'package:grocify/features/list/presentation/widgets/add_remove_button.dart';
 import 'package:grocify/core/common/widgets/chip.dart';
 
@@ -81,40 +82,54 @@ class GItemCard extends StatelessWidget {
             ),
 
             // LEFT PRIORITY + DELETE
-            Row(
-              crossAxisAlignment: .start,
-              children: [
-                GChip(
-                  backgroundColor: GrocifyBrand.lightRed,
-                  child: Text(
-                    "HIGH",
-                    style: TextStyle(
-                      color: GrocifyBrand.darkRed,
-                      fontSize: GSize.fontSm,
-                      fontWeight: .w900,
-                    ),
-                  ),
-                ),
-
-                SizedBox(width: 10),
-
-                IconButton(
-                  iconSize: GSize.iconMd,
-                  alignment: .center,
-                  style: IconButton.styleFrom(
-                    backgroundColor: GrocifyBrand.lightRed,
-                    foregroundColor: GrocifyBrand.darkRed,
-                    minimumSize: Size(32, 32),
-                    shape: RoundedRectangleBorder(borderRadius: .circular(8)),
-                  ),
-                  onPressed: () {},
-                  icon: Icon(Icons.delete),
-                ),
-              ],
-            ),
+            GSeverityIndicatorContainer(level: SeverityLevel.low),
           ],
         ),
       ),
+    );
+  }
+}
+
+class GSeverityIndicatorContainer extends StatelessWidget {
+  const GSeverityIndicatorContainer({super.key, required this.level});
+
+  final SeverityLevel level;
+  @override
+  Widget build(BuildContext context) {
+    final colors = SeverityPalette.of(context, level: level);
+    final iconBgColor = Theme.of(context).brightness == Brightness.dark
+        ? GrocifyDarkColors.darkRed
+        : GrocifyLightColors.lightRed;
+    return Row(
+      crossAxisAlignment: .start,
+      children: [
+        GChip(
+          backgroundColor: colors.background,
+          child: Text(
+            level.name.toUpperCase(),
+            style: TextStyle(
+              color: colors.foreground,
+              fontSize: GSize.fontSm,
+              fontWeight: .w900,
+            ),
+          ),
+        ),
+
+        SizedBox(width: 10),
+
+        IconButton(
+          iconSize: GSize.iconMd,
+          alignment: .center,
+          style: IconButton.styleFrom(
+            backgroundColor: iconBgColor,
+            foregroundColor: GrocifyLightColors.darkRed,
+            minimumSize: Size(32, 32),
+            shape: RoundedRectangleBorder(borderRadius: .circular(8)),
+          ),
+          onPressed: () {},
+          icon: Icon(Icons.delete),
+        ),
+      ],
     );
   }
 }
