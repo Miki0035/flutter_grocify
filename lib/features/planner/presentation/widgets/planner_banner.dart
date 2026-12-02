@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:grocify/core/constants/colors.dart';
+import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/features/planner/presentation/widgets/activity_card.dart';
 
 class GPlannerBanner extends StatelessWidget {
@@ -6,20 +8,18 @@ class GPlannerBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = Theme.of(context).colorScheme.surface;
-    final borderColor = Theme.of(context).colorScheme.outlineVariant;
-    final iconBgColor = Theme.of(context).colorScheme.primary;
-    final iconColor = Theme.of(context).colorScheme.onPrimary;
-    final textColor = Theme.of(
-      context,
-    ).colorScheme.primary.withValues(alpha: 0.8);
+    final surface = Theme.of(context).colorScheme.surface;
+    final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
+    final primary = Theme.of(context).colorScheme.primary;
+    final white = GrocifyBrand.white;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return Container(
       padding: .symmetric(vertical: 24, horizontal: 12),
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: surface,
         borderRadius: .circular(20),
-        border: .all(color: borderColor, width: 2),
+        border: .all(color: outlineVariant, width: 2),
       ),
       child: Column(
         children: [
@@ -29,29 +29,33 @@ class GPlannerBanner extends StatelessWidget {
             children: [
               // LEFT
               Expanded(
-                child: Column(
-                  crossAxisAlignment: .start,
-                  children: [
-                    Text(
-                      'GROCERY PLANNER',
-                      style: TextStyle(
-                        fontWeight: .w100,
-                        color: textColor.withValues(alpha: 1),
+                child: DefaultTextStyle(
+                  style: TextStyle(color: onSurface),
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    children: [
+                      Text(
+                        'GROCERY PLANNER',
+                        style: TextStyle(fontWeight: .w300, letterSpacing: 1.5),
                       ),
-                    ),
-                    SizedBox(height: 8),
+                      SizedBox(height: 8),
 
-                    Text(
-                      'Plan smarter, shop \ncalmer.',
-                      style: TextStyle(fontWeight: .w900, fontSize: 24),
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      'Organize your next grocery run with categories,\n'
-                      'quantities,and priority in one place',
-                      style: TextStyle(fontSize: 12, color: textColor),
-                    ),
-                  ],
+                      Text(
+                        'Plan smarter, shop \ncalmer.',
+                        style: TextStyle(
+                          fontWeight: .w900,
+                          fontSize: GSize.fontXl,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                      SizedBox(height: 12),
+                      Text(
+                        'Organize your next grocery run with categories,\n'
+                        'quantities,and priority in one place',
+                        style: TextStyle(fontSize: GSize.fontSm),
+                      ),
+                    ],
+                  ),
                 ),
               ),
 
@@ -60,12 +64,12 @@ class GPlannerBanner extends StatelessWidget {
                 iconSize: 24,
                 constraints: BoxConstraints(minWidth: 24),
                 style: IconButton.styleFrom(
-                  backgroundColor: iconBgColor,
+                  backgroundColor: primary,
                   padding: .all(8),
                   shape: RoundedRectangleBorder(borderRadius: .circular(8)),
                 ),
                 onPressed: () {},
-                icon: Icon(Icons.auto_fix_high, color: iconColor),
+                icon: Icon(Icons.auto_fix_high, color: white),
               ),
             ],
           ),
@@ -73,9 +77,8 @@ class GPlannerBanner extends StatelessWidget {
           SizedBox(height: 12),
 
           // CARD COTNAINER
-          Wrap(
-            spacing: 24,
-            crossAxisAlignment: .center,
+          Row(
+            spacing: 8,
             children: [
               GActivityCard(type: 'PENDING', amount: 5),
               GActivityCard(type: 'HIGH PRIORITY', amount: 3),

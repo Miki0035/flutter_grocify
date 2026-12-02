@@ -3,7 +3,7 @@ import 'package:grocify/core/constants/colors.dart';
 
 abstract final class GBottomNavigationBarTheme {
   static final lightBottomNavigationBarTheme = NavigationBarThemeData(
-    backgroundColor: GrocifyLightColors.background,
+    backgroundColor: GrocifyLightColors.surface,
     indicatorColor: GrocifyLightColors.primary.withValues(alpha: 0.15),
     iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((
       Set<WidgetState> states,
@@ -11,7 +11,7 @@ abstract final class GBottomNavigationBarTheme {
       if (states.contains(WidgetState.selected)) {
         return IconThemeData(color: GrocifyLightColors.primary);
       }
-      return IconThemeData(color: GrocifyLightColors.black);
+      return IconThemeData(color: GrocifyBrand.black);
     }),
     labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((
       Set<WidgetState> states,
@@ -20,13 +20,29 @@ abstract final class GBottomNavigationBarTheme {
         return TextStyle(color: GrocifyLightColors.primary);
       }
 
-      return TextStyle(color: GrocifyLightColors.black);
+      return TextStyle(color: GrocifyBrand.black);
     }),
   );
 
-  static const darkBottomNavigationBarTheme = BottomNavigationBarThemeData(
-    backgroundColor: GrocifyDarkColors.background,
-    selectedIconTheme: IconThemeData(color: GrocifyBrand.greenLight),
-    unselectedIconTheme: IconThemeData(color: GrocifyLightColors.background),
+  static final darkBottomNavigationBarTheme = NavigationBarThemeData(
+    backgroundColor: GrocifyDarkColors.surface,
+    indicatorColor: Colors.white12,
+    iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((
+      Set<WidgetState> states,
+    ) {
+      if (states.contains(WidgetState.selected)) {
+        return IconThemeData(color: GrocifyDarkColors.primary);
+      }
+      return IconThemeData(color: GrocifyDarkColors.onSurface);
+    }),
+    labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((
+      Set<WidgetState> states,
+    ) {
+      if (states.contains(WidgetState.selected)) {
+        return TextStyle(color: GrocifyDarkColors.onSurface);
+      }
+
+      return TextStyle(color: GrocifyDarkColors.onSurface);
+    }),
   );
 }

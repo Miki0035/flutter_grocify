@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:grocify/core/constants/colors.dart';
+import 'package:grocify/core/constants/sizes.dart';
 
 class GBannerCard extends StatelessWidget {
   @Preview()
@@ -9,63 +10,60 @@ class GBannerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primary = Theme.of(context).colorScheme.primary;
+    final onPrimary = Theme.of(context).colorScheme.onPrimary;
+    final progressBarColor = Theme.of(context).colorScheme.surface;
+
     return Container(
       width: .infinity,
       padding: .symmetric(horizontal: 14, vertical: 22),
-      decoration: BoxDecoration(
-        color: GrocifyBrand.green,
-        borderRadius: .circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: .start,
-        children: [
-          Text(
-            'TODAY',
-            style: GoogleFonts.comfortaa(
-              fontWeight: .w100,
-              color: GrocifyBrand.white,
-            ),
-          ),
-
-          SizedBox(height: 8),
-
-          Text(
-            'Your Grocery Board',
-            style: GoogleFonts.comfortaa(
-              textStyle: TextStyle(
-                fontWeight: .w900,
-                fontSize: 28,
-                color: GrocifyBrand.white,
+      decoration: BoxDecoration(color: primary, borderRadius: .circular(18)),
+      child: DefaultTextStyle(
+        style: TextStyle(color: onPrimary),
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            Text(
+              'TODAY',
+              style: GoogleFonts.comfortaa(
+                fontWeight: .w300,
+                letterSpacing: 1.1,
+                fontSize: GSize.fontSm,
               ),
             ),
-          ),
 
-          SizedBox(height: 8),
+            SizedBox(height: 8),
 
-          Text.rich(
-            TextSpan(
-              style: TextStyle(
-                color: GrocifyBrand.white,
-                fontSize: 12,
-                fontWeight: .w100,
+            Text(
+              'Your Grocery Board',
+              style: GoogleFonts.comfortaa(
+                textStyle: TextStyle(fontWeight: .w900, fontSize: 28),
               ),
-              children: [
-                TextSpan(text: '6 pending . '),
-                TextSpan(text: '5 completed'),
-              ],
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: LinearProgressIndicator(
-              value: 50,
-              color: GrocifyBrand.white,
-              borderRadius: .circular(50),
-              minHeight: 10,
-              backgroundColor: GrocifyBrand.greenSoft,
+
+            SizedBox(height: 8),
+
+            Text.rich(
+              TextSpan(
+                style: TextStyle(fontSize: GSize.fontSm),
+                children: [
+                  TextSpan(text: '6 pending . '),
+                  TextSpan(text: '5 completed'),
+                ],
+              ),
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: LinearProgressIndicator(
+                value: 0.5,
+                color: progressBarColor,
+                borderRadius: .circular(50),
+                minHeight: 10,
+                backgroundColor: GrocifyBrand.greenSoft,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

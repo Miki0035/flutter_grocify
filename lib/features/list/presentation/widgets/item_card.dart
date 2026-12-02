@@ -1,125 +1,136 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widget_previews.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
+import 'package:grocify/core/utils/severity_color.dart';
 import 'package:grocify/features/list/presentation/widgets/add_remove_button.dart';
-import 'package:grocify/features/list/presentation/widgets/chip.dart';
+import 'package:grocify/core/common/widgets/chip.dart';
 
 class GItemCard extends StatelessWidget {
+  @Preview()
   const GItemCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     final borderColor = Theme.of(context).colorScheme.outlineVariant;
-    final backgroundColor = Theme.of(context).colorScheme.surface;
-    final chipTextColor = Theme.of(context).colorScheme.primary;
+    final surface = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return Container(
       padding: .symmetric(vertical: 18, horizontal: 14),
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: surface,
         border: .all(color: borderColor, width: 2),
         borderRadius: .circular(20),
       ),
-      child: Row(
-        mainAxisAlignment: .spaceBetween,
-        crossAxisAlignment: .start,
-        children: [
-          // RIGHT
-          Row(
-            crossAxisAlignment: .start,
-            children: [
-              Container(
-                width: 25,
-                height: 25,
-                decoration: BoxDecoration(
-                  borderRadius: .circular(50),
-                  color: GrocifyBrand.white,
-                  border: .all(color: borderColor, width: 2),
-                ),
-              ),
-
-              SizedBox(width: 10),
-
-              Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Text(
-                    'Eggs',
-                    style: TextStyle(
-                      fontSize: GSize.fontMd,
-                      color: Colors.black,
-                      fontWeight: .w600,
-                    ),
+      child: DefaultTextStyle(
+        style: TextStyle(color: onSurface),
+        child: Row(
+          mainAxisAlignment: .spaceBetween,
+          crossAxisAlignment: .start,
+          children: [
+            // LEFT
+            Row(
+              crossAxisAlignment: .start,
+              children: [
+                Container(
+                  width: 25,
+                  height: 25,
+                  decoration: BoxDecoration(
+                    borderRadius: .circular(50),
+                    color: surface,
+                    border: .all(color: borderColor, width: 2),
                   ),
-                  SizedBox(height: 10),
-                  GChip(
-                    backgroundColor: borderColor.withValues(alpha: 0.5),
-                    child: Text(
-                      "Diary",
+                ),
+
+                SizedBox(width: 10),
+
+                Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(
+                      'Eggs',
                       style: TextStyle(
-                        color: chipTextColor,
-
-                        fontSize: 12,
-                        fontWeight: .w700,
+                        fontSize: GSize.fontMd,
+                        fontWeight: .w600,
                       ),
                     ),
-                  ),
-
-                  SizedBox(height: 10),
-                  Row(
-                    crossAxisAlignment: .center,
-                    children: [
-                      GAddRemoveIconButton(icon: Icons.remove),
-                      SizedBox(width: 14),
-                      Text(
-                        '2',
-                        style: TextStyle(
-                          fontWeight: .w700,
-                          color: Colors.black,
-                        ),
+                    SizedBox(height: 10),
+                    GChip(
+                      backgroundColor: borderColor.withValues(alpha: 0.5),
+                      child: Text(
+                        "Diary",
+                        style: TextStyle(fontSize: 12, fontWeight: .w700),
                       ),
-                      SizedBox(width: 14),
+                    ),
 
-                      GAddRemoveIconButton(icon: Icons.add),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
+                    SizedBox(height: 10),
+                    Row(
+                      crossAxisAlignment: .center,
+                      children: [
+                        GAddRemoveIconButton(icon: Icons.remove),
+                        SizedBox(width: 14),
+                        Text('12', style: TextStyle(fontWeight: .w700)),
+                        SizedBox(width: 14),
 
-          // LEFT PRIORITY + DELETE
-          Row(
-            children: [
-              GChip(
-                backgroundColor: Colors.red.shade50,
-                child: Text(
-                  "HIGH",
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontSize: 14,
-                    fontWeight: .w600,
-                  ),
+                        GAddRemoveIconButton(icon: Icons.add),
+                      ],
+                    ),
+                  ],
                 ),
-              ),
+              ],
+            ),
 
-              SizedBox(width: 10),
-
-              IconButton(
-                iconSize: 18,
-                constraints: BoxConstraints(minWidth: 18),
-                style: IconButton.styleFrom(
-                  backgroundColor: Colors.red.shade50,
-                  padding: .symmetric(vertical: 4, horizontal: 8),
-                  shape: RoundedRectangleBorder(borderRadius: .circular(8)),
-                ),
-                onPressed: () {},
-                icon: Icon(Icons.delete, color: Colors.red),
-              ),
-            ],
-          ),
-        ],
+            // LEFT PRIORITY + DELETE
+            GSeverityIndicatorContainer(level: SeverityLevel.low),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+class GSeverityIndicatorContainer extends StatelessWidget {
+  const GSeverityIndicatorContainer({super.key, required this.level});
+
+  final SeverityLevel level;
+  @override
+  Widget build(BuildContext context) {
+    final colors = SeverityPalette.of(context, level: level);
+    final iconBgColor = Theme.of(context).brightness == Brightness.dark
+        ? GrocifyDarkColors.darkRed
+        : GrocifyLightColors.lightRed;
+    return Row(
+      crossAxisAlignment: .start,
+      children: [
+        GChip(
+          backgroundColor: colors.background,
+          child: Text(
+            level.name.toUpperCase(),
+            style: TextStyle(
+              color: colors.foreground,
+              fontSize: GSize.fontSm,
+              fontWeight: .w900,
+            ),
+          ),
+        ),
+
+        SizedBox(width: 10),
+
+        IconButton(
+          iconSize: GSize.iconMd,
+          alignment: .center,
+          style: IconButton.styleFrom(
+            backgroundColor: iconBgColor,
+            foregroundColor: GrocifyLightColors.darkRed,
+            minimumSize: Size(32, 32),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            shape: RoundedRectangleBorder(borderRadius: .circular(8)),
+          ),
+          onPressed: () {},
+          icon: Icon(Icons.delete),
+        ),
+      ],
     );
   }
 }

@@ -1,37 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widget_previews.dart';
+import 'package:grocify/core/constants/images.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/features/planner/presentation/widgets/form/planner_form.dart';
 import 'package:grocify/features/planner/presentation/widgets/planner_banner.dart';
 
 class PlannerScreen extends StatelessWidget {
+  @Preview()
   const PlannerScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = Theme.of(
+    final onSurface = Theme.of(
       context,
-    ).colorScheme.outlineVariant.withValues(alpha: 0.2);
-
-    final textColor = Theme.of(
-      context,
-    ).colorScheme.primary.withValues(alpha: 0.8);
+    ).colorScheme.onSurface.withValues(alpha: 0.8);
 
     return SafeArea(
       child: SingleChildScrollView(
-        child: Container(
-          decoration: BoxDecoration(color: backgroundColor),
-          padding: .all(24),
+        child: Padding(
+          padding: .all(18),
           child: Column(
             children: [
               GPlannerBanner(),
 
               // IMAGE CONTAINER
-              SizedBox(height: 16),
+              SizedBox(height: 24),
+
+              ClipRRect(
+                borderRadius: .circular(24),
+                child: Image.asset(GImages.groceries, fit: .cover),
+              ),
+
+              SizedBox(height: 24),
 
               Row(
                 children: [
                   DefaultTextStyle(
-                    style: TextStyle(color: textColor),
+                    style: TextStyle(color: onSurface),
                     child: Column(
                       crossAxisAlignment: .start,
                       children: [
