@@ -20,40 +20,39 @@ class GTextFormField extends StatelessWidget {
     final backgroundColor = Theme.of(
       context,
     ).colorScheme.outlineVariant.withValues(alpha: 0.6);
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Padding(
       padding: .symmetric(vertical: 12),
-      child: Column(
-        crossAxisAlignment: .start,
-        children: [
-          Text(
-            labelText,
-            style: TextStyle(
-              fontWeight: .w700,
-              fontSize: GSize.fontSm,
-              color: Colors.black,
-            ),
-          ),
-          SizedBox(height: 8),
-          TextFormField(
-            controller: controller,
-            decoration: InputDecoration(
-              // labelText: labelText,
-              hintText: hintText,
-              hintStyle: TextStyle(fontWeight: .w200, color: Colors.grey),
-              prefixIcon: Icon(prefixIcon, size: 18),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: .circular(16),
-                borderSide: BorderSide(color: borderColor),
+      child: DefaultTextStyle(
+        style: TextStyle(color: onSurface),
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            Text(labelText),
+            SizedBox(height: 8),
+            TextFormField(
+              controller: controller,
+              style: TextStyle(color: onSurface),
+              decoration: InputDecoration(
+                // labelText: labelText,
+                hintText: hintText,
+                hintStyle: TextStyle(fontWeight: .w200),
+                prefixIcon: Icon(prefixIcon, size: 18),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: .circular(16),
+                  borderSide: BorderSide(color: borderColor),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: .circular(16),
+                  borderSide: BorderSide(color: borderColor),
+                ),
+                filled: true,
+                fillColor: backgroundColor,
               ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: .circular(16),
-                borderSide: BorderSide(color: borderColor),
-              ),
-              filled: true,
-              fillColor: backgroundColor,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
