@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
 
 class GBannerCard extends StatelessWidget {
@@ -12,7 +13,6 @@ class GBannerCard extends StatelessWidget {
     final primary = Theme.of(context).colorScheme.primary;
     final onPrimary = Theme.of(context).colorScheme.onPrimary;
     final progressBarColor = Theme.of(context).colorScheme.surface;
-    final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
 
     return Container(
       width: .infinity,
@@ -59,7 +59,7 @@ class GBannerCard extends StatelessWidget {
                 color: progressBarColor,
                 borderRadius: .circular(50),
                 minHeight: 10,
-                backgroundColor: outlineVariant,
+                backgroundColor: GrocifyBrand.greenSoft,
               ),
             ),
           ],

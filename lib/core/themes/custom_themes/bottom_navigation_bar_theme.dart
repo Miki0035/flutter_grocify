@@ -3,7 +3,7 @@ import 'package:grocify/core/constants/colors.dart';
 
 abstract final class GBottomNavigationBarTheme {
   static final lightBottomNavigationBarTheme = NavigationBarThemeData(
-    backgroundColor: GrocifyLightColors.background,
+    backgroundColor: GrocifyLightColors.surface,
     indicatorColor: GrocifyLightColors.primary.withValues(alpha: 0.15),
     iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((
       Set<WidgetState> states,
@@ -25,7 +25,7 @@ abstract final class GBottomNavigationBarTheme {
   );
 
   static final darkBottomNavigationBarTheme = NavigationBarThemeData(
-    backgroundColor: GrocifyDarkColors.background,
+    backgroundColor: GrocifyDarkColors.surface,
     indicatorColor: Colors.white12,
     iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((
       Set<WidgetState> states,

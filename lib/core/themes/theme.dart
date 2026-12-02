@@ -8,7 +8,6 @@ class GrocifyTheme {
     useMaterial3: true,
     brightness: Brightness.light,
     textTheme: GoogleFonts.poppinsTextTheme(),
-    scaffoldBackgroundColor: GrocifyLightColors.background,
     colorScheme: const ColorScheme.light(
       primary: GrocifyLightColors.primary,
       onPrimary: GrocifyLightColors.background,
@@ -25,7 +24,6 @@ class GrocifyTheme {
     useMaterial3: true,
     brightness: Brightness.dark,
     textTheme: GoogleFonts.poppinsTextTheme(),
-    scaffoldBackgroundColor: GrocifyDarkColors.background,
     colorScheme: const ColorScheme.dark(
       primary: GrocifyDarkColors.primary,
       onPrimary: GrocifyBrand.black,

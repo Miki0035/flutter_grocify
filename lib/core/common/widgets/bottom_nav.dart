@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:grocify/core/constants/images.dart';
 import 'package:grocify/features/insights/presentation/screens/insight_screen.dart';
 import 'package:grocify/features/list/presentation/screens/list_screen.dart';
 import 'package:grocify/features/planner/presentation/screens/planner_screen.dart';
@@ -19,35 +20,45 @@ class _BottomNavState extends State<BottomNav> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentPageIndex,
-        onDestinationSelected: (value) => setState(() {
-          _currentPageIndex = value;
-        }),
-        destinations: [
-          NavigationDestination(
-            icon: Icon(Icons.list_alt_outlined),
-            label: "List",
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-            selectedIcon: Icon(Icons.list_alt_rounded),
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.add_circle_outline),
-            selectedIcon: Icon(Icons.add_circle),
-            label: "Planner",
-          ),
-
-          NavigationDestination(
-            icon: Icon(Icons.bar_chart_outlined),
-            selectedIcon: Icon(Icons.bar_chart_rounded),
-            label: "Insight",
-          ),
-        ],
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(isDark ? GImages.darkBg : GImages.lightBg),
+          fit: .cover,
+        ),
       ),
+      child: Scaffold(
+        extendBody: true,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _currentPageIndex,
+          onDestinationSelected: (value) => setState(() {
+            _currentPageIndex = value;
+          }),
+          destinations: [
+            NavigationDestination(
+              icon: Icon(Icons.list_alt_outlined),
+              label: "List",
 
-      body: _screens[_currentPageIndex],
+              selectedIcon: Icon(Icons.list_alt_rounded),
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.add_circle_outline),
+              selectedIcon: Icon(Icons.add_circle),
+              label: "Planner",
+            ),
+
+            NavigationDestination(
+              icon: Icon(Icons.bar_chart_outlined),
+              selectedIcon: Icon(Icons.bar_chart_rounded),
+              label: "Insight",
+            ),
+          ],
+        ),
+
+        body: _screens[_currentPageIndex],
+      ),
     );
   }
 }
