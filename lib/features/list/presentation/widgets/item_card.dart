@@ -124,6 +124,7 @@ class GSeverityIndicatorContainer extends StatelessWidget {
             backgroundColor: iconBgColor,
             foregroundColor: GrocifyLightColors.darkRed,
             minimumSize: Size(32, 32),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             shape: RoundedRectangleBorder(borderRadius: .circular(8)),
           ),
           onPressed: () {},

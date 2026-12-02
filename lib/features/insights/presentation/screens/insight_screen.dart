@@ -56,12 +56,12 @@ class InsightScreen extends StatelessWidget {
               // CLEAR BUTTON
               Container(
                 width: width * 0.8,
-                padding: .symmetric(vertical: 32),
+                padding: .symmetric(vertical: 24),
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primary,
-                    padding: .symmetric(vertical: 20),
+                    padding: .symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: .circular(14)),
                   ),
                   child: Text(

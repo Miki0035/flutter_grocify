@@ -12,10 +12,9 @@ class GLoginButton extends StatelessWidget {
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
-    final iconColor = Theme.of(context).colorScheme.primary;
-    final backgroundColor = Theme.of(context).colorScheme.surface;
-    final textColor = Theme.of(context).colorScheme.onSurface;
-    final borderColor = Theme.of(context).colorScheme.outlineVariant;
+    final surface = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
 
     return GestureDetector(
       onTap: onTap,
@@ -23,8 +22,8 @@ class GLoginButton extends StatelessWidget {
         padding: .symmetric(vertical: 10, horizontal: 8),
         decoration: BoxDecoration(
           borderRadius: .circular(15),
-          border: .all(color: borderColor, width: 2),
-          color: backgroundColor,
+          border: .all(color: outlineVariant, width: 2),
+          color: surface,
         ),
         child: Row(
           mainAxisAlignment: .spaceBetween,
@@ -49,13 +48,13 @@ class GLoginButton extends StatelessWidget {
                   SizedBox(width: 8),
                   Text(
                     buttonText,
-                    style: TextStyle(color: textColor, fontSize: 16),
+                    style: TextStyle(color: onSurface, fontSize: 16),
                   ),
                 ],
               ),
             ),
 
-            Icon(Icons.chevron_right, color: iconColor),
+            Icon(Icons.chevron_right, color: onSurface),
           ],
         ),
       ),

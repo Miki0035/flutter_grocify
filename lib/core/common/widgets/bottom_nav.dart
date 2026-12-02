@@ -31,6 +31,7 @@ class _BottomNavState extends State<BottomNav> {
       ),
       child: Scaffold(
         extendBody: true,
+        backgroundColor: Colors.transparent,
         bottomNavigationBar: NavigationBar(
           selectedIndex: _currentPageIndex,
           onDestinationSelected: (value) => setState(() {

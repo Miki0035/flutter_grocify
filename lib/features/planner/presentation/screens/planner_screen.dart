@@ -11,17 +11,14 @@ class PlannerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final surface = Theme.of(context).colorScheme.surface;
-
     final onSurface = Theme.of(
       context,
     ).colorScheme.onSurface.withValues(alpha: 0.8);
 
     return SafeArea(
       child: SingleChildScrollView(
-        child: Container(
-          decoration: BoxDecoration(color: surface),
-          padding: .all(24),
+        child: Padding(
+          padding: .all(18),
           child: Column(
             children: [
               GPlannerBanner(),

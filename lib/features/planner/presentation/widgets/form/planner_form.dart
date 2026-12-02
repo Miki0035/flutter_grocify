@@ -273,12 +273,12 @@ class _GPlanFormState extends State<GPlanForm> {
 
             Container(
               width: width * 0.8,
-              padding: .symmetric(vertical: 24),
+              padding: .symmetric(vertical: 18),
               child: ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
                   backgroundColor: selectedChipBgColor,
-                  padding: .symmetric(vertical: 22),
+                  padding: .symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: .circular(8)),
                 ),
                 child: Text(

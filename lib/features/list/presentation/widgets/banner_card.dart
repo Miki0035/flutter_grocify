@@ -26,7 +26,7 @@ class GBannerCard extends StatelessWidget {
             Text(
               'TODAY',
               style: GoogleFonts.comfortaa(
-                fontWeight: .w100,
+                fontWeight: .w300,
                 letterSpacing: 1.1,
                 fontSize: GSize.fontSm,
               ),
@@ -45,7 +45,7 @@ class GBannerCard extends StatelessWidget {
 
             Text.rich(
               TextSpan(
-                style: TextStyle(fontSize: 12, fontWeight: .w100),
+                style: TextStyle(fontSize: GSize.fontSm),
                 children: [
                   TextSpan(text: '6 pending . '),
                   TextSpan(text: '5 completed'),

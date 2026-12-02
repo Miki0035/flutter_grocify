@@ -9,9 +9,11 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
     final onSurface = Theme.of(context).colorScheme.onSurface;
+    final surface = Theme.of(context).colorScheme.surface;
     return Container(
       padding: .all(12),
       decoration: BoxDecoration(
+        color: surface,
         border: .all(color: outlineVariant, width: 2),
         borderRadius: .circular(18),
       ),

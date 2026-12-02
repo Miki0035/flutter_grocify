@@ -36,7 +36,7 @@ class GPlannerBanner extends StatelessWidget {
                     children: [
                       Text(
                         'GROCERY PLANNER',
-                        style: TextStyle(fontWeight: .w100, letterSpacing: 1.5),
+                        style: TextStyle(fontWeight: .w300, letterSpacing: 1.5),
                       ),
                       SizedBox(height: 8),
 
