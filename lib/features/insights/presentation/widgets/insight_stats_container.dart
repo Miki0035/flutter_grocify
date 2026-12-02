@@ -7,7 +7,7 @@ class GInsightStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Theme.of(
+    final onSurface = Theme.of(
       context,
     ).colorScheme.onSurface.withValues(alpha: 0.6);
     return Row(
@@ -16,7 +16,7 @@ class GInsightStats extends StatelessWidget {
       children: [
         GActivityCard(
           type: 'PENDING',
-          typeFontColor: textColor,
+          typeFontColor: onSurface,
           typeLetterSpacing: 2,
           amountfontSize: GSize.fontLg,
           amount: 5,
@@ -24,7 +24,7 @@ class GInsightStats extends StatelessWidget {
         ),
         GActivityCard(
           type: 'COMPLETED',
-          typeFontColor: textColor,
+          typeFontColor: onSurface,
           typeLetterSpacing: 2,
           amount: 3,
           icon: Icons.check,
@@ -33,7 +33,7 @@ class GInsightStats extends StatelessWidget {
 
         GActivityCard(
           type: 'TOTAL',
-          typeFontColor: textColor,
+          typeFontColor: onSurface,
           typeLetterSpacing: 2,
           amount: 25,
           icon: Icons.layers,

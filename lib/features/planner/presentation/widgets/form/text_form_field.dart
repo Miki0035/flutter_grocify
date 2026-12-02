@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:grocify/core/constants/sizes.dart';
 
 class GTextFormField extends StatelessWidget {
   const GTextFormField({

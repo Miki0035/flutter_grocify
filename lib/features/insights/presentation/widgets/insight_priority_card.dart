@@ -1,26 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/common/widgets/chip.dart';
 
 class GInsightPriorityCard extends StatelessWidget {
-  const GInsightPriorityCard({
-    super.key,
-    required this.surfaceColor,
-    required this.borderColor,
-    required this.primaryColor,
-  });
-
-  final Color surfaceColor;
-  final Color borderColor;
-  final Color primaryColor;
+  const GInsightPriorityCard({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
+    final surface = Theme.of(context).colorScheme.surface;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    // ICON COLOR
+    final iconBgColor = Theme.of(context).brightness == Brightness.dark
+        ? GrocifyDarkColors.darkRed
+        : GrocifyLightColors.lightRed;
     return Container(
       padding: .symmetric(vertical: 18, horizontal: 14),
       decoration: BoxDecoration(
-        color: surfaceColor,
-        border: .all(color: borderColor, width: 2),
+        color: surface,
+        border: .all(color: outlineVariant, width: 2),
         borderRadius: .circular(20),
       ),
       child: Row(
@@ -28,43 +27,45 @@ class GInsightPriorityCard extends StatelessWidget {
         crossAxisAlignment: .start,
         children: [
           // RIGHT
-          Column(
-            spacing: 5,
-            crossAxisAlignment: .start,
-            children: [
-              Text(
-                'High priority remanining',
-                style: TextStyle(fontSize: GSize.fontSm, fontWeight: .w800),
-              ),
+          DefaultTextStyle(
+            style: TextStyle(color: onSurface),
+            child: Column(
+              spacing: 5,
+              crossAxisAlignment: .start,
+              children: [
+                Text(
+                  'High priority remanining',
+                  style: TextStyle(fontSize: GSize.fontMd, fontWeight: .w600),
+                ),
 
-              Text(
-                '3',
-                style: TextStyle(
-                  fontSize: GSize.fontXl,
-                  color: Colors.black,
-                  fontWeight: .w800,
+                Text(
+                  '3',
+                  style: TextStyle(
+                    fontSize: GSize.fontXl * 1.3,
+                    fontWeight: .w800,
+                  ),
                 ),
-              ),
-              Text(
-                'Handle these first for a smoother trip.',
-                style: TextStyle(
-                  fontSize: GSize.fontSm,
-                  color: primaryColor,
-                  fontWeight: .w400,
+                Text(
+                  'Handle these first for a smoother trip.',
+                  style: TextStyle(
+                    fontSize: GSize.fontSm,
+                    fontWeight: .w200,
+                    color: onSurface,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
 
           // RIGHT
           GChip(
-            backgroundColor: Colors.red.shade50,
+            backgroundColor: iconBgColor,
             child: Text(
               "ACTION",
               style: TextStyle(
-                color: Colors.red,
+                color: GrocifyLightColors.darkRed,
                 fontSize: GSize.fontXs,
-                fontWeight: .w800,
+                fontWeight: .w900,
               ),
             ),
           ),

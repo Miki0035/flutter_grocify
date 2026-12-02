@@ -18,10 +18,8 @@ class InsightScreen extends StatelessWidget {
       context,
     ).colorScheme.outlineVariant.withValues(alpha: 0.2);
 
-    final borderColor = Theme.of(context).colorScheme.outlineVariant;
-    final primaryColor = Theme.of(context).colorScheme.primary;
-    final onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
-    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final primary = Theme.of(context).colorScheme.primary;
+    final onPrimary = Theme.of(context).colorScheme.onPrimary;
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -37,8 +35,8 @@ class InsightScreen extends StatelessWidget {
               SizedBox(height: 20),
 
               GInsightProgressIndicator(
-                borderColor: borderColor,
-                primaryColor: primaryColor,
+                progressColor: primary,
+                amountColor: primary,
                 type: 'Completion rate',
                 amount: '45%',
                 hasBorder: true,
@@ -49,18 +47,11 @@ class InsightScreen extends StatelessWidget {
 
               SizedBox(height: 20),
 
-              GInsightProgressCategoryContainer(
-                borderColor: borderColor,
-                primaryColor: primaryColor,
-              ),
+              GInsightProgressCategoryContainer(),
 
               SizedBox(height: 18),
 
-              GInsightPriorityCard(
-                surfaceColor: surfaceColor,
-                borderColor: borderColor,
-                primaryColor: primaryColor,
-              ),
+              GInsightPriorityCard(),
 
               // CLEAR BUTTON
               Container(
@@ -69,17 +60,13 @@ class InsightScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: primaryColor,
-                    padding: .symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: .circular(8)),
+                    backgroundColor: primary,
+                    padding: .symmetric(vertical: 20),
+                    shape: RoundedRectangleBorder(borderRadius: .circular(14)),
                   ),
                   child: Text(
                     'Clear completed items',
-                    style: TextStyle(
-                      color: onPrimaryColor,
-                      fontSize: GSize.fontMd,
-                      letterSpacing: 0.9,
-                    ),
+                    style: TextStyle(color: onPrimary, fontSize: GSize.fontMd),
                   ),
                 ),
               ),

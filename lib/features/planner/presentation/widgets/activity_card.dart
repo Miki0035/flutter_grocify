@@ -21,19 +21,15 @@ class GActivityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onSurface = Theme.of(context).colorScheme.onSurface;
     final surface = Theme.of(context).colorScheme.surface;
     final outlineVariant = Theme.of(context).colorScheme.outlineVariant;
-
-    final iconColor = Theme.of(context).colorScheme.onPrimary;
-    final iconBgColor = Theme.of(
-      context,
-    ).colorScheme.primary.withValues(alpha: 0.7);
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return Expanded(
       child: Container(
         padding: .all(12),
         decoration: BoxDecoration(
+          color: surface,
           border: .all(color: outlineVariant, width: 2),
           borderRadius: .circular(18),
         ),
@@ -48,11 +44,11 @@ class GActivityCard extends StatelessWidget {
                   child: Container(
                     padding: .all(8),
                     decoration: BoxDecoration(
-                      color: iconBgColor,
+                      color: outlineVariant,
                       border: .all(color: surface),
                       borderRadius: .circular(50),
                     ),
-                    child: Icon(icon, color: iconColor, size: 18),
+                    child: Icon(icon, color: onSurface, size: 18),
                   ),
                 ),
               Text(
