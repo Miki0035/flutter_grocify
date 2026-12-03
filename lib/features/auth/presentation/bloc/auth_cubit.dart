@@ -72,8 +72,8 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> loginWithGithub() async {
     emit(state.copyWith(status: .loading));
     try {
-      await signInWithGithub();
-      emit(AuthState(status: .authenticated));
+      final user = await signInWithGithub();
+      emit(state.copyWith(status: .authenticated, user: user));
     } catch (e) {
       emit(
         state.copyWith(

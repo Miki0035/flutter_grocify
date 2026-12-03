@@ -38,7 +38,7 @@ class LoginScreen extends StatelessWidget {
           child: BlocConsumer<AuthCubit, AuthState>(
             listener: (context, state) {
               if (state.status == AuthStatus.failure) {
-                showSnackbar(
+                GSnackbar.error(
                   context,
                   state.errorMessage ??
                       'Something went wrong, please try again',
