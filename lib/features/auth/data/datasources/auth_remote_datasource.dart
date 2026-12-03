@@ -4,6 +4,7 @@ import 'package:appwrite/models.dart' hide Account;
 
 abstract class AuthRemoteDatasource {
   Future<User> signInWithGoogle();
+  Future<User> signInWithGithub();
   Future<User?> getCurrentUser();
   Future<void> signOut();
 }
@@ -27,12 +28,34 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDatasource {
 
   @override
   Future<User> signInWithGoogle() async {
-    await account.createOAuth2Session(provider: OAuthProvider.google);
+    // Just For Web
+    final origin = Uri.base.origin;
+
+    await account.createOAuth2Session(
+      provider: OAuthProvider.google,
+      // JUST FOR WEB
+      success: '$origin/auth.html',
+      failure: '$origin/auth.html',
+    );
     return await account.get();
   }
 
   @override
   Future<void> signOut() async {
     await account.deleteSession(sessionId: 'current');
+  }
+
+  @override
+  Future<User> signInWithGithub() async {
+    // Just For Web
+    final origin = Uri.base.origin;
+
+    await account.createOAuth2Session(
+      provider: OAuthProvider.github,
+      // JUST FOR WEB
+      success: '$origin/auth.html',
+      failure: '$origin/auth.html',
+    );
+    return await account.get();
   }
 }

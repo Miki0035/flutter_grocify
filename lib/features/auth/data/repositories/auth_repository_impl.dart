@@ -5,6 +5,7 @@ import 'package:grocify/features/auth/domain/repository/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDatasource remoteDatasource;
+
   AuthRepositoryImpl(this.remoteDatasource);
 
   @override
@@ -23,5 +24,11 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> signOut() async {
     await remoteDatasource.signOut();
+  }
+
+  @override
+  Future<AppUser> signInWithGithub() async {
+    final user = await remoteDatasource.signInWithGithub();
+    return UserModel.fromJson(user);
   }
 }
