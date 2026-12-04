@@ -1,6 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grocify/app.dart';
+import 'package:grocify/core/di/int_dependencies.dart';
+import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initDependencies();
+
+  runApp(
+    MultiBlocProvider(
+      providers: [BlocProvider(create: (_) => serviceLocator<AuthCubit>())],
+      child: const MyApp(),
+    ),
+  );
 }

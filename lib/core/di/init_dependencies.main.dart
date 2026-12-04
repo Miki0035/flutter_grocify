@@ -1,0 +1,38 @@
+part of 'int_dependencies.dart';
+
+final serviceLocator = GetIt.instance;
+
+Future<void> initDependencies() async {
+  _initAuth();
+  final client = Client().setEndpoint(Env.endpoint).setProject(Env.projectId);
+  final account = Account(client);
+  // Register Appwrite
+  serviceLocator.registerLazySingleton<Account>(() => account);
+  // Register datasoruce
+  // Register auth usecase
+}
+
+void _initAuth() {
+  // Register auth repository
+  serviceLocator
+    ..registerFactory<AuthRemoteDatasource>(
+      () => AuthRemoteDataSourceImpl(serviceLocator()),
+    )
+    ..registerFactory<AuthRepository>(
+      () => AuthRepositoryImpl(serviceLocator()),
+    )
+    // Register usecase
+    ..registerFactory(() => SignInWithGoogle(serviceLocator()))
+    ..registerFactory(() => SignInWithGithub(serviceLocator()))
+    ..registerFactory(() => GetCurrentUser(serviceLocator()))
+    ..registerFactory(() => SignOut(serviceLocator()))
+    // Register auth cubit
+    ..registerLazySingleton(
+      () => AuthCubit(
+        signInWithGoogle: serviceLocator(),
+        signInWithGithub: serviceLocator(),
+        getCurrentUser: serviceLocator(),
+        signOut: serviceLocator(),
+      ),
+    );
+}
