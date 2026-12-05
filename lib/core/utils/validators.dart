@@ -1,6 +1,6 @@
 final class GValidator {
   static String? notNull(String fieldName, String? value) {
-    if (value != null) return null;
+    if (value != null && value.isNotEmpty) return null;
     return "$fieldName can't be empty";
   }
 

@@ -127,6 +127,8 @@ class _GPlanFormState extends State<GPlanForm> {
           GSnackbar.error(context, state.message);
         } else if (state is GroceryCreateSuccess) {
           GSnackbar.success(context, "Grocery item created");
+          itemNameController.clear();
+          quantityController.clear();
         }
       },
       builder: (context, state) {

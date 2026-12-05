@@ -5,6 +5,8 @@ class Grocery {
   final String category;
   final String priority;
   final String ownerId;
+  final DateTime? createdAt;
+  final DateTime updatedAt;
 
   const Grocery({
     required this.id,
@@ -13,5 +15,7 @@ class Grocery {
     required this.category,
     required this.priority,
     required this.ownerId,
+    this.createdAt,
+    required this.updatedAt,
   });
 }

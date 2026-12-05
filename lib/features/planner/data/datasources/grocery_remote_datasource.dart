@@ -4,7 +4,13 @@ import 'package:grocify/features/planner/data/models/grocery_model.dart';
 
 // Abstraction layer for datasource
 abstract class GroceryRemoteDatasource {
-  Future<GroceryModel> create(GroceryModel grocery);
+  Future<GroceryModel> create({
+    required String name,
+    required int quantity,
+    required String category,
+    required String priority,
+    required String ownerId,
+  });
 }
 
 class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
@@ -13,15 +19,27 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
   GroceryRemoteDataSourceImpl(this.db);
 
   @override
-  Future<GroceryModel> create(GroceryModel grocery) async {
+  Future<GroceryModel> create({
+    required String name,
+    required int quantity,
+    required String category,
+    required String priority,
+    required String ownerId,
+  }) async {
     try {
       final groceryData = await db.createRow(
         databaseId: Env.databaseId,
         tableId: Env.tableId,
-        rowId: grocery.id,
-        data: grocery.toJson(),
+        rowId: ID.unique(),
+        data: {
+          "name": name,
+          "quantity": quantity,
+          "category": category,
+          "priority": priority,
+          "owner_id": ownerId,
+        },
       );
-      return GroceryModel.fromJson(groceryData.data);
+      return GroceryModel.fromJson(groceryData);
     } on AppwriteException catch (_) {
       rethrow;
     }

@@ -1,3 +1,4 @@
+import 'package:appwrite/models.dart';
 import 'package:grocify/features/planner/domain/entities/grocery.dart';
 
 class GroceryModel extends Grocery {
@@ -8,16 +9,22 @@ class GroceryModel extends Grocery {
     required super.category,
     required super.priority,
     required super.ownerId,
+    required super.createdAt,
+    required super.updatedAt,
   });
 
-  factory GroceryModel.fromJson(Map<String, dynamic> map) {
+  factory GroceryModel.fromJson(Row record) {
     return GroceryModel(
-      id: map['id'] as String,
-      name: map['name'] as String,
-      quantity: map['quantity'] as int,
-      category: map['category'] as String,
-      priority: map['priority'] as String,
-      ownerId: map['owner_id'] as String,
+      id: record.$id,
+      name: record.data['name'] as String,
+      quantity: record.data['quantity'] as int,
+      category: record.data['category'] as String,
+      priority: record.data['priority'] as String,
+      ownerId: record.data['owner_id'] as String,
+      createdAt: DateTime.parse(record.$createdAt),
+      updatedAt: record.data['\$updatedAt'] == null
+          ? DateTime.now()
+          : DateTime.parse(record.data['\$updatedAt']),
     );
   }
 
@@ -29,6 +36,8 @@ class GroceryModel extends Grocery {
       'category': category,
       'priority': priority,
       'owner_id': ownerId,
+      '\$createdAt': createdAt,
+      '\$updatedAt': updatedAt,
     };
   }
 }

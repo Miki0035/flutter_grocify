@@ -1,21 +1,6 @@
 import 'package:grocify/features/planner/domain/entities/grocery.dart';
+import 'package:grocify/features/planner/domain/params/create_grocery_params.dart';
 import 'package:grocify/features/planner/domain/repositories/grocery_repository.dart';
-
-class CreateGroceryParams {
-  final String ownerId;
-  final String name;
-  final int quantity;
-  final String category;
-  final String priority;
-
-  CreateGroceryParams({
-    required this.name,
-    required this.quantity,
-    required this.category,
-    required this.priority,
-    required this.ownerId,
-  });
-}
 
 class CreateGrocery {
   final GroceryRepository repository;
