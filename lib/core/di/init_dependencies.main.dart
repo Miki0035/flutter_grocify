@@ -6,8 +6,12 @@ Future<void> initDependencies() async {
   _initAuth();
   final client = Client().setEndpoint(Env.endpoint).setProject(Env.projectId);
   final account = Account(client);
-  // Register Appwrite
+  final TablesDB db = TablesDB(client);
+
+  // Register Appwrite Auth
   serviceLocator.registerLazySingleton<Account>(() => account);
+  // Register Appwrite Database
+  serviceLocator.registerLazySingleton<TablesDB>(() => db);
   // Register datasoruce
   // Register auth usecase
 }
