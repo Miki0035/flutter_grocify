@@ -7,6 +7,7 @@ class GroceryModel extends Grocery {
     required super.quantity,
     required super.category,
     required super.priority,
+    required super.ownerId,
   });
 
   factory GroceryModel.fromJson(Map<String, dynamic> map) {
@@ -16,6 +17,7 @@ class GroceryModel extends Grocery {
       quantity: map['quantity'] as int,
       category: map['category'] as String,
       priority: map['priority'] as String,
+      ownerId: map['owner_id'] as String,
     );
   }
 
@@ -26,6 +28,7 @@ class GroceryModel extends Grocery {
       'quantity': quantity,
       'category': category,
       'priority': priority,
+      'owner_id': ownerId,
     };
   }
 }

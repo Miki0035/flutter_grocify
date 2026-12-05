@@ -7,11 +7,13 @@ class GTextFormField extends StatelessWidget {
     required this.hintText,
     required this.prefixIcon,
     required this.controller,
+    required this.validator,
   });
   final TextEditingController controller;
   final String labelText;
   final String hintText;
   final IconData prefixIcon;
+  final Function(String, String?) validator;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +34,7 @@ class GTextFormField extends StatelessWidget {
             SizedBox(height: 8),
             TextFormField(
               controller: controller,
+              validator: (value) => validator(labelText, value),
               style: TextStyle(color: onSurface),
               decoration: InputDecoration(
                 // labelText: labelText,

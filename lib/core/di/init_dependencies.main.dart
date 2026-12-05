@@ -25,11 +25,20 @@ void _initAuth() {
     ..registerFactory<AuthRepository>(
       () => AuthRepositoryImpl(serviceLocator()),
     )
-    // Register usecase
+    // Register grocery repository
+    ..registerFactory<GroceryRemoteDatasource>(
+      () => GroceryRemoteDataSourceImpl(serviceLocator()),
+    )
+    ..registerFactory<GroceryRepository>(
+      () => GroceryRepositoryImpl(serviceLocator()),
+    )
+    // Register auth usecase
     ..registerFactory(() => SignInWithGoogle(serviceLocator()))
     ..registerFactory(() => SignInWithGithub(serviceLocator()))
     ..registerFactory(() => GetCurrentUser(serviceLocator()))
     ..registerFactory(() => SignOut(serviceLocator()))
+    // Register grocery usecase
+    ..registerFactory(() => CreateGrocery(serviceLocator()))
     // Register auth cubit
     ..registerLazySingleton(
       () => AuthCubit(
@@ -38,5 +47,7 @@ void _initAuth() {
         getCurrentUser: serviceLocator(),
         signOut: serviceLocator(),
       ),
-    );
+    )
+    // Register grocery bloc
+    ..registerLazySingleton(() => GroceryBloc(createGrocery: serviceLocator()));
 }

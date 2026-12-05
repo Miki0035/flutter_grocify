@@ -15,6 +15,7 @@ class GroceryRepositoryImpl implements GroceryRepository {
     required int quantity,
     required String category,
     required String priority,
+    required String ownerId,
   }) async {
     try {
       GroceryModel model = GroceryModel(
@@ -23,6 +24,7 @@ class GroceryRepositoryImpl implements GroceryRepository {
         quantity: quantity,
         category: category,
         priority: priority,
+        ownerId: ownerId,
       );
 
       final response = await groceryRemoteDataSource.create(model);

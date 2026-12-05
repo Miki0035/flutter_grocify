@@ -4,6 +4,7 @@ class Grocery {
   final int quantity;
   final String category;
   final String priority;
+  final String ownerId;
 
   const Grocery({
     required this.id,
@@ -11,5 +12,6 @@ class Grocery {
     required this.quantity,
     required this.category,
     required this.priority,
+    required this.ownerId,
   });
 }
