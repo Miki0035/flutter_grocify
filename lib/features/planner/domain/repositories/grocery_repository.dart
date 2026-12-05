@@ -1,6 +1,7 @@
+import 'package:grocify/features/planner/domain/entities/grocery.dart';
+
 abstract interface class GroceryRepository {
-  Future<void> create({
-    required String id,
+  Future<Grocery> create({
     required String name,
     required int quantity,
     required String category,
