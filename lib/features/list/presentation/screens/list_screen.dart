@@ -1,15 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widget_previews.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
+import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/list/presentation/widgets/banner_card.dart';
 import 'package:grocify/features/list/presentation/widgets/item_card.dart';
 import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 
-class ListScreen extends StatelessWidget {
-  @Preview(name: 'List screen')
+class ListScreen extends StatefulWidget {
   const ListScreen({super.key});
+
+  @override
+  State<ListScreen> createState() => _ListScreenState();
+}
+
+class _ListScreenState extends State<ListScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final ownerId = context.read<AuthCubit>().state.user!.id;
+    context.read<GroceryBloc>().add(GroceryGetAllGroceries(ownerId: ownerId));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,12 +74,18 @@ class ListScreen extends StatelessWidget {
                             color: onSurface,
                           ),
                         )
-                      : ListView.builder(
-                          itemCount: totalGroceries,
-                          itemBuilder: (context, index) {
-                            final grocery = state.groceries[index];
-                            return GItemCard(grocery: grocery);
-                          },
+                      : Expanded(
+                          child: ListView.separated(
+                            shrinkWrap: true,
+
+                            itemCount: totalGroceries,
+                            separatorBuilder: (context, _) =>
+                                SizedBox(height: 14),
+                            itemBuilder: (context, index) {
+                              final grocery = state.groceries[index];
+                              return GItemCard(grocery: grocery);
+                            },
+                          ),
                         ),
                 ],
               );
