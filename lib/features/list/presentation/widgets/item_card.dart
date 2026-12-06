@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widget_previews.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
+import 'package:grocify/core/utils/converters.dart';
 import 'package:grocify/core/utils/severity_color.dart';
 import 'package:grocify/features/list/presentation/widgets/add_remove_button.dart';
 import 'package:grocify/core/common/widgets/chip.dart';
+import 'package:grocify/features/planner/domain/entities/grocery.dart';
 
 class GItemCard extends StatelessWidget {
-  @Preview()
-  const GItemCard({super.key});
+  const GItemCard({super.key, required this.grocery});
+
+  final Grocery grocery;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +51,7 @@ class GItemCard extends StatelessWidget {
                   crossAxisAlignment: .start,
                   children: [
                     Text(
-                      'Eggs',
+                      grocery.name,
                       style: TextStyle(
                         fontSize: GSize.fontMd,
                         fontWeight: .w600,
@@ -59,7 +61,7 @@ class GItemCard extends StatelessWidget {
                     GChip(
                       backgroundColor: borderColor.withValues(alpha: 0.5),
                       child: Text(
-                        "Diary",
+                        grocery.category,
                         style: TextStyle(fontSize: 12, fontWeight: .w700),
                       ),
                     ),
@@ -70,7 +72,10 @@ class GItemCard extends StatelessWidget {
                       children: [
                         GAddRemoveIconButton(icon: Icons.remove),
                         SizedBox(width: 14),
-                        Text('12', style: TextStyle(fontWeight: .w700)),
+                        Text(
+                          '${grocery.quantity}',
+                          style: TextStyle(fontWeight: .w700),
+                        ),
                         SizedBox(width: 14),
 
                         GAddRemoveIconButton(icon: Icons.add),
@@ -82,7 +87,9 @@ class GItemCard extends StatelessWidget {
             ),
 
             // LEFT PRIORITY + DELETE
-            GSeverityIndicatorContainer(level: SeverityLevel.low),
+            GSeverityIndicatorContainer(
+              level: getSeverityLevel(priority: grocery.priority.toLowerCase()),
+            ),
           ],
         ),
       ),

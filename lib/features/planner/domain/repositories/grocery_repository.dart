@@ -8,4 +8,6 @@ abstract interface class GroceryRepository {
     required String category,
     required String priority,
   });
+
+  Future<List<Grocery>> getAllUserGroceries({required String ownerId});
 }

@@ -28,4 +28,15 @@ class GroceryRepositoryImpl implements GroceryRepository {
       throw Exception(e.toString());
     }
   }
+
+  @override
+  Future<List<Grocery>> getAllUserGroceries({required String ownerId}) async {
+    try {
+      return await groceryRemoteDataSource.getAllUserGroceries(
+        ownerId: ownerId,
+      );
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
 }

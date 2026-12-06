@@ -132,7 +132,7 @@ class _GPlanFormState extends State<GPlanForm> {
         }
       },
       builder: (context, state) {
-        if (state is GroceryCreateLoading) {
+        if (state is GroceryLoading) {
           return Center(child: CircularProgressIndicator(color: onSurface));
         }
         return Form(

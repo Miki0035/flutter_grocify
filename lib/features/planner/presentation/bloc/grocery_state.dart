@@ -7,9 +7,10 @@ sealed class GroceryState extends Equatable {
   List<Object> get props => [];
 }
 
+// Creating a Grocery
 final class GroceryCreateInitial extends GroceryState {}
 
-final class GroceryCreateLoading extends GroceryState {}
+final class GroceryLoading extends GroceryState {}
 
 final class GroceryCreateFailure extends GroceryState {
   final String message;
@@ -18,3 +19,19 @@ final class GroceryCreateFailure extends GroceryState {
 }
 
 final class GroceryCreateSuccess extends GroceryState {}
+
+// Getting all user Grocery
+final class GroceryGetAllGroceryInitial extends GroceryState {}
+
+// final class GroceryGetAllGroceryLoading extends GroceryState {}
+
+final class GroceryGetAllGroceryFailure extends GroceryState {
+  final String message;
+  const GroceryGetAllGroceryFailure(this.message);
+}
+
+final class GroceryGetAllGrocerySuccess extends GroceryState {
+  final List<Grocery> groceries;
+
+  const GroceryGetAllGrocerySuccess(this.groceries);
+}

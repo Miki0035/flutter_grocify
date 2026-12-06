@@ -11,6 +11,8 @@ abstract class GroceryRemoteDatasource {
     required String priority,
     required String ownerId,
   });
+
+  Future<List<GroceryModel>> getAllUserGroceries({required String ownerId});
 }
 
 class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
@@ -40,6 +42,27 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
         },
       );
       return GroceryModel.fromJson(groceryData);
+    } on AppwriteException catch (_) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<GroceryModel>> getAllUserGroceries({
+    required String ownerId,
+  }) async {
+    try {
+      final allGroceries = await db.listRows(
+        databaseId: Env.databaseId,
+        tableId: Env.tableId,
+        queries: [Query.equal('owner_id', ownerId)],
+      );
+
+      final listGroceryModel = allGroceries.rows
+          .map((grocery) => GroceryModel.fromJson(grocery))
+          .toList();
+
+      return listGroceryModel;
     } on AppwriteException catch (_) {
       rethrow;
     }

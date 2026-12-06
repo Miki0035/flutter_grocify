@@ -7,6 +7,7 @@ sealed class GroceryEvent extends Equatable {
   List<Object> get props => [];
 }
 
+// Creating grocery
 final class GroceryCreate extends GroceryEvent {
   final String name;
   final String category;
@@ -21,4 +22,11 @@ final class GroceryCreate extends GroceryEvent {
     required this.priority,
     required this.ownerId,
   });
+}
+
+// Getting all grocery
+final class GroceryGetAllGroceries extends GroceryEvent {
+  final String ownerId;
+
+  const GroceryGetAllGroceries({required this.ownerId});
 }
