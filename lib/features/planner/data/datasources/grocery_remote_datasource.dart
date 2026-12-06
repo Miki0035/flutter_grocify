@@ -1,0 +1,70 @@
+import 'package:appwrite/appwrite.dart';
+import 'package:grocify/config/env/env.dart';
+import 'package:grocify/features/planner/data/models/grocery_model.dart';
+
+// Abstraction layer for datasource
+abstract class GroceryRemoteDatasource {
+  Future<GroceryModel> create({
+    required String name,
+    required int quantity,
+    required String category,
+    required String priority,
+    required String ownerId,
+  });
+
+  Future<List<GroceryModel>> getAllUserGroceries({required String ownerId});
+}
+
+class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
+  final TablesDB db;
+
+  GroceryRemoteDataSourceImpl(this.db);
+
+  @override
+  Future<GroceryModel> create({
+    required String name,
+    required int quantity,
+    required String category,
+    required String priority,
+    required String ownerId,
+  }) async {
+    try {
+      final groceryData = await db.createRow(
+        databaseId: Env.databaseId,
+        tableId: Env.tableId,
+        rowId: ID.unique(),
+        data: {
+          "name": name,
+          "quantity": quantity,
+          "category": category,
+          "priority": priority,
+          "owner_id": ownerId,
+        },
+      );
+      return GroceryModel.fromJson(groceryData);
+    } on AppwriteException catch (_) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<GroceryModel>> getAllUserGroceries({
+    required String ownerId,
+  }) async {
+    try {
+      final allGroceries = await db.listRows(
+        databaseId: Env.databaseId,
+        tableId: Env.tableId,
+        queries: [Query.equal('owner_id', ownerId)],
+      );
+
+      final listGroceryModel = allGroceries.rows
+          .map((grocery) => GroceryModel.fromJson(grocery))
+          .toList();
+
+      return listGroceryModel;
+    } on AppwriteException catch (_) {
+      rethrow;
+    }
+  }
+}
