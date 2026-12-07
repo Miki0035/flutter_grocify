@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widget_previews.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
 
 class GBannerCard extends StatelessWidget {
-  @Preview()
-  const GBannerCard({super.key});
+  const GBannerCard({
+    super.key,
+    required this.totalPending,
+    required this.totalCompleted,
+  });
+
+  final int totalPending;
+  final int totalCompleted;
 
   @override
   Widget build(BuildContext context) {
@@ -47,8 +52,8 @@ class GBannerCard extends StatelessWidget {
               TextSpan(
                 style: TextStyle(fontSize: GSize.fontSm),
                 children: [
-                  TextSpan(text: '6 pending . '),
-                  TextSpan(text: '5 completed'),
+                  TextSpan(text: '$totalPending pending . '),
+                  TextSpan(text: '$totalCompleted completed'),
                 ],
               ),
             ),

@@ -39,11 +39,23 @@ class _ListScreenState extends State<ListScreen> {
               return Center(child: CircularProgressIndicator(color: onSurface));
             } else if (state is GroceryGetAllGrocerySuccess) {
               final totalGroceries = state.groceries.length;
+              final totalPending = state.groceries
+                  .map((grocery) => grocery.status == "pending")
+                  .toList()
+                  .length;
+
+              final totalCompleted = state.groceries
+                  .map((grocery) => grocery.status == "completed")
+                  .toList()
+                  .length;
 
               return Column(
                 children: [
                   // Banner
-                  GBannerCard(),
+                  GBannerCard(
+                    totalPending: totalPending,
+                    totalCompleted: totalCompleted,
+                  ),
 
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -93,7 +105,7 @@ class _ListScreenState extends State<ListScreen> {
               return Column(
                 children: [
                   // Banner
-                  GBannerCard(),
+                  GBannerCard(totalPending: 0, totalCompleted: 0),
 
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 14),
