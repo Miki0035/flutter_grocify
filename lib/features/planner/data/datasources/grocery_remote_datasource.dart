@@ -9,6 +9,7 @@ abstract class GroceryRemoteDatasource {
     required int quantity,
     required String category,
     required String priority,
+    required String status,
     required String ownerId,
   });
 
@@ -26,6 +27,7 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
     required int quantity,
     required String category,
     required String priority,
+    required String status,
     required String ownerId,
   }) async {
     try {
@@ -38,6 +40,7 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
           "quantity": quantity,
           "category": category,
           "priority": priority,
+          "status": status,
           "owner_id": ownerId,
         },
       );
@@ -55,7 +58,10 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
       final allGroceries = await db.listRows(
         databaseId: Env.databaseId,
         tableId: Env.tableId,
-        queries: [Query.equal('owner_id', ownerId)],
+        queries: [
+          Query.equal('owner_id', ownerId),
+          Query.equal('status', "pending"),
+        ],
       );
 
       final listGroceryModel = allGroceries.rows

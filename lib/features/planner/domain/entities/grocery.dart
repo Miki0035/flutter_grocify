@@ -4,6 +4,7 @@ class Grocery {
   final int quantity;
   final String category;
   final String priority;
+  final String status;
   final String ownerId;
   final DateTime? createdAt;
   final DateTime updatedAt;
@@ -14,6 +15,7 @@ class Grocery {
     required this.quantity,
     required this.category,
     required this.priority,
+    required this.status,
     required this.ownerId,
     this.createdAt,
     required this.updatedAt,

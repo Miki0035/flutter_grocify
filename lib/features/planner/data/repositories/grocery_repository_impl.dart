@@ -13,6 +13,7 @@ class GroceryRepositoryImpl implements GroceryRepository {
     required int quantity,
     required String category,
     required String priority,
+    required String status,
     required String ownerId,
   }) async {
     try {
@@ -21,6 +22,7 @@ class GroceryRepositoryImpl implements GroceryRepository {
         quantity: quantity,
         category: category,
         priority: priority,
+        status: status,
         ownerId: ownerId,
       );
       return response;

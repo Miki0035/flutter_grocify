@@ -83,6 +83,7 @@ class _GPlanFormState extends State<GPlanForm> {
           quantity: quantity,
           priority: selectedPriority.value,
           ownerId: ownerId,
+          status: "pending",
         ),
       );
     }

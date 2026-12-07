@@ -13,6 +13,7 @@ final class GroceryCreate extends GroceryEvent {
   final String category;
   final int quantity;
   final String priority;
+  final String status;
   final String ownerId;
 
   const GroceryCreate({
@@ -21,6 +22,7 @@ final class GroceryCreate extends GroceryEvent {
     required this.quantity,
     required this.priority,
     required this.ownerId,
+    required this.status,
   });
 }
 

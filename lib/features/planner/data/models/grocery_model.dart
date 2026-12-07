@@ -8,6 +8,7 @@ class GroceryModel extends Grocery {
     required super.quantity,
     required super.category,
     required super.priority,
+    required super.status,
     required super.ownerId,
     required super.createdAt,
     required super.updatedAt,
@@ -20,6 +21,7 @@ class GroceryModel extends Grocery {
       quantity: record.data['quantity'] as int,
       category: record.data['category'] as String,
       priority: record.data['priority'] as String,
+      status: record.data['status'] as String,
       ownerId: record.data['owner_id'] as String,
       createdAt: DateTime.parse(record.$createdAt),
       updatedAt: record.data['\$updatedAt'] == null
@@ -35,6 +37,7 @@ class GroceryModel extends Grocery {
       'quantity': quantity,
       'category': category,
       'priority': priority,
+      'status': status,
       'owner_id': ownerId,
       '\$createdAt': createdAt,
       '\$updatedAt': updatedAt,

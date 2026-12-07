@@ -32,6 +32,7 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
           category: event.category,
           quantity: event.quantity,
           priority: event.priority,
+          status: event.status,
           ownerId: event.ownerId,
         ),
       );
