@@ -26,14 +26,14 @@ final class GroceryCreate extends GroceryEvent {
   });
 }
 
-// Getting all grocery
+// Fetching grocery
 final class GroceryGetAllGroceries extends GroceryEvent {
   final String ownerId;
 
   const GroceryGetAllGroceries({required this.ownerId});
 }
 
-// Clearing completed grocery
+// Deleting completed grocery
 final class GroceryDeleteAllCompletedGroceries extends GroceryEvent {
   final String ownerId;
 

@@ -29,92 +29,86 @@ class InsightScreen extends StatelessWidget {
 
     // User
     final user = context.read<AuthCubit>().state.user;
-    final groceryState = context.read<GroceryBloc>().state;
-    final groceries = switch (groceryState) {
-      GroceryGetAllGrocerySuccess(:final groceries) => groceries,
-      _ => <Grocery>[],
-    };
-
-    final totalHighPriority = groceries
-        .where(
-          (grocery) =>
-              grocery.priority == "high" && grocery.status == "pending",
-        )
-        .toList()
-        .length;
-
-    final completed = groceries
-        .where((grocery) => grocery.status == "completed")
-        .length;
-    final pending = groceries
-        .where((grocery) => grocery.status == "pending")
-        .length;
-
-    final completionRate = (completed / (completed + pending)) * 100;
 
     return SafeArea(
       child: SingleChildScrollView(
         child: Container(
           padding: .all(24),
           decoration: BoxDecoration(color: backgroundColor),
-          child: Column(
-            children: [
-              GInsightUserInfo(username: user!.name, email: user.email),
-              SizedBox(height: 24),
+          child: BlocConsumer<GroceryBloc, GroceryState>(
+            listener: (context, state) {
+              if (state is GroceryDeleteCompletedGroceriesFailure) {
+                GSnackbar.error(context, state.message);
+              } else if (state
+                  is GroceryDeleteAllUserCompletedGroceriesSuccess) {
+                GSnackbar.success(context, "Cleared all completed groceries.");
+                context.read<GroceryBloc>().add(
+                  GroceryGetAllGroceries(ownerId: user!.id),
+                );
+              }
+            },
 
-              GInsightStats(groceries: groceries),
-              SizedBox(height: 20),
+            builder: (context, state) {
+              final groceries = switch (state) {
+                GroceryGetAllGrocerySuccess(:final groceries) => groceries,
+                _ => <Grocery>[],
+              };
 
-              GInsightProgressIndicator(
-                progressColor: primary,
-                amountColor: primary,
-                type: 'Completion rate',
-                amount: '$completionRate%',
-                hasBorder: true,
-                hasPadding: true,
-                padding: 8,
-                value: 0.4,
-              ),
+              final totalHighPriority = groceries
+                  .where(
+                    (grocery) =>
+                        grocery.priority == "high" &&
+                        grocery.status == "pending",
+                  )
+                  .toList()
+                  .length;
 
-              SizedBox(height: 20),
+              final completed = groceries
+                  .where((grocery) => grocery.status == "completed")
+                  .length;
+              final pending = groceries
+                  .where((grocery) => grocery.status == "pending")
+                  .length;
 
-              GInsightProgressCategoryContainer(groceries: groceries),
+              final completionRate = completed + pending == 0
+                  ? 0
+                  : (completed / (completed + pending)) * 100;
 
-              SizedBox(height: 18),
+              return Column(
+                children: [
+                  GInsightUserInfo(username: user!.name, email: user.email),
+                  SizedBox(height: 24),
 
-              GInsightPriorityCard(totalHighPriority: totalHighPriority),
+                  GInsightStats(groceries: groceries),
+                  SizedBox(height: 20),
 
-              // CLEAR BUTTON
-              Container(
-                width: width * 0.8,
-                padding: .symmetric(vertical: 24),
-                child: BlocConsumer<GroceryBloc, GroceryState>(
-                  listener: (context, state) {
-                    if (state is GroceryDeleteCompletedGroceriesFailure) {
-                      GSnackbar.error(context, state.message);
-                    } else if (state
-                        is GroceryDeleteCompletedGroceriesSuccess) {
-                      GSnackbar.success(
-                        context,
-                        "Cleared all completed groceries.",
-                      );
-                    }
-                  },
-                  builder: (context, state) {
-                    return ElevatedButton(
+                  GInsightProgressIndicator(
+                    progressColor: primary,
+                    amountColor: primary,
+                    type: 'Completion rate',
+                    amount: '$completionRate%',
+                    hasBorder: true,
+                    hasPadding: true,
+                    padding: 8,
+                    value: 0.4,
+                  ),
+
+                  SizedBox(height: 20),
+
+                  GInsightProgressCategoryContainer(groceries: groceries),
+
+                  SizedBox(height: 18),
+
+                  GInsightPriorityCard(totalHighPriority: totalHighPriority),
+
+                  // CLEAR BUTTON
+                  Container(
+                    width: width * 0.8,
+                    padding: .symmetric(vertical: 24),
+                    child: ElevatedButton(
                       onPressed: () {
-                        final ownerId = context
-                            .read<AuthCubit>()
-                            .state
-                            .user!
-                            .id;
-
                         context.read<GroceryBloc>().add(
-                          GroceryDeleteAllCompletedGroceries(ownerId: ownerId),
-                        );
-
-                        context.read<GroceryBloc>().add(
-                          GroceryGetAllGroceries(ownerId: ownerId),
+                          GroceryDeleteAllCompletedGroceries(ownerId: user.id),
                         );
                       },
                       style: ElevatedButton.styleFrom(
@@ -124,7 +118,7 @@ class InsightScreen extends StatelessWidget {
                           borderRadius: .circular(14),
                         ),
                       ),
-                      child: state is GroceryLoading
+                      child: state is GroceryDeleting
                           ? GLoader()
                           : Text(
                               'Clear completed items',
@@ -133,11 +127,11 @@ class InsightScreen extends StatelessWidget {
                                 fontSize: GSize.fontMd,
                               ),
                             ),
-                    );
-                  },
-                ),
-              ),
-            ],
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),

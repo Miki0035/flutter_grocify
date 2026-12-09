@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
@@ -130,12 +131,15 @@ class _GPlanFormState extends State<GPlanForm> {
           GSnackbar.success(context, "Grocery item created");
           itemNameController.clear();
           quantityController.clear();
+          final ownerId = context.read<AuthCubit>().state.user!.id;
+          context.read<GroceryBloc>().add(
+            GroceryGetAllGroceries(ownerId: ownerId),
+          );
         }
       },
       builder: (context, state) {
-        if (state is GroceryLoading) {
-          return Center(child: CircularProgressIndicator(color: onSurface));
-        }
+        final isCreating = state is GroceryCreating;
+
         return Form(
           key: formKey,
           child: Container(
@@ -327,14 +331,16 @@ class _GPlanFormState extends State<GPlanForm> {
                       padding: .symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(borderRadius: .circular(8)),
                     ),
-                    child: Text(
-                      'Create',
-                      style: TextStyle(
-                        color: selectedTextColor,
-                        fontWeight: .w600,
-                        letterSpacing: 0.9,
-                      ),
-                    ),
+                    child: isCreating
+                        ? GLoader()
+                        : Text(
+                            'Create',
+                            style: TextStyle(
+                              color: selectedTextColor,
+                              fontWeight: .w600,
+                              letterSpacing: 0.9,
+                            ),
+                          ),
                   ),
                 ),
               ],

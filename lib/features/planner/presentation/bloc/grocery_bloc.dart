@@ -22,14 +22,14 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
   }) : _createGrocery = createGrocery,
        _getAllUserGroceries = getAllUserGroceries,
        _deleteAllCompletedGroceries = deleteAllCompletedGroceries,
-       super(GroceryCreateInitial()) {
-    on<GroceryEvent>((event, emit) => emit(GroceryLoading()));
+       super(GroceryInitial()) {
     on<GroceryCreate>(_onCreateGrocery);
     on<GroceryGetAllGroceries>(_onGetAllUserGroceries);
     on<GroceryDeleteAllCompletedGroceries>(_onDeleteAllCompletedGroceries);
   }
 
   void _onCreateGrocery(GroceryCreate event, Emitter<GroceryState> emit) async {
+    emit(GroceryCreating());
     try {
       await _createGrocery(
         CreateGroceryParams(
@@ -51,6 +51,7 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
     GroceryGetAllGroceries event,
     Emitter<GroceryState> emit,
   ) async {
+    emit(GroceryFetching());
     try {
       final groceries = await _getAllUserGroceries(event.ownerId);
       emit(GroceryGetAllGrocerySuccess(groceries));
@@ -63,9 +64,10 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
     GroceryDeleteAllCompletedGroceries event,
     Emitter<GroceryState> emit,
   ) async {
+    emit(GroceryDeleting());
     try {
       await _deleteAllCompletedGroceries(event.ownerId);
-      emit(GroceryDeleteCompletedGroceriesSuccess());
+      emit(GroceryDeleteAllUserCompletedGroceriesSuccess());
     } catch (e) {
       emit(GroceryDeleteCompletedGroceriesFailure(e.toString()));
     }

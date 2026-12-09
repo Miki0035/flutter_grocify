@@ -28,7 +28,7 @@ class _ListScreenState extends State<ListScreen> {
             }
           },
           builder: (context, state) {
-            if (state is GroceryLoading) {
+            if (state is GroceryCreating) {
               return GLoader();
             } else if (state is GroceryGetAllGrocerySuccess) {
               final totalGroceries = state.groceries.length;
@@ -95,35 +95,36 @@ class _ListScreenState extends State<ListScreen> {
                 ],
               );
             } else {
-              return Column(
-                children: [
-                  // Banner
-                  GBannerCard(totalPending: 0, totalCompleted: 0),
+              return SizedBox.shrink();
+              //     return Column(
+              //       children: [
+              //         // Banner
+              //         GBannerCard(totalPending: 0, totalCompleted: 0),
 
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: DefaultTextStyle(
-                      style: TextStyle(color: onSurface),
-                      child: Row(
-                        mainAxisAlignment: .spaceBetween,
-                        children: [
-                          Text(
-                            'SHOPPING ITEMS',
-                            style: TextStyle(fontSize: 12),
-                          ),
+              //         Padding(
+              //           padding: const EdgeInsets.symmetric(vertical: 14),
+              //           child: DefaultTextStyle(
+              //             style: TextStyle(color: onSurface),
+              //             child: Row(
+              //               mainAxisAlignment: .spaceBetween,
+              //               children: [
+              //                 Text(
+              //                   'SHOPPING ITEMS',
+              //                   style: TextStyle(fontSize: 12),
+              //                 ),
 
-                          Text('0 active', style: TextStyle(fontSize: 12)),
-                        ],
-                      ),
-                    ),
-                  ),
+              //                 Text('0 active', style: TextStyle(fontSize: 12)),
+              //               ],
+              //             ),
+              //           ),
+              //         ),
 
-                  Text(
-                    'You have no active grocieries',
-                    style: TextStyle(fontSize: GSize.fontLg, color: onSurface),
-                  ),
-                ],
-              );
+              //         Text(
+              //           'You have no active grocieries',
+              //           style: TextStyle(fontSize: GSize.fontLg, color: onSurface),
+              //         ),
+              //       ],
+              //     );
             }
           },
         ),
