@@ -36,3 +36,13 @@ final class GroceryGetAllGrocerySuccess extends GroceryState {
   @override
   List<Object> get props => [groceries];
 }
+
+final class GroceryDeleteCompletedGroceriesInitial extends GroceryState {}
+
+final class GroceryDeleteCompletedGroceriesSuccess extends GroceryState {}
+
+final class GroceryDeleteCompletedGroceriesFailure extends GroceryState {
+  final String message;
+
+  const GroceryDeleteCompletedGroceriesFailure(this.message);
+}

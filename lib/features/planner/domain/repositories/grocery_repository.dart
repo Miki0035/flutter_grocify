@@ -11,4 +11,6 @@ abstract interface class GroceryRepository {
   });
 
   Future<List<Grocery>> getAllUserGroceries({required String ownerId});
+
+  Future<void> deleteAllCompletedUserGroceries({required String ownerId});
 }

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/sizes.dart';
+import 'package:grocify/core/utils/show_snackbar.dart';
 import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
-import 'package:grocify/features/insights/presentation/widgets/insight_banner_card.dart';
+import 'package:grocify/features/insights/presentation/widgets/insight_user_info_banner_card.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_priority_card.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_progress_bar.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_progress_container.dart';
@@ -86,17 +88,53 @@ class InsightScreen extends StatelessWidget {
               Container(
                 width: width * 0.8,
                 padding: .symmetric(vertical: 24),
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primary,
-                    padding: .symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: .circular(14)),
-                  ),
-                  child: Text(
-                    'Clear completed items',
-                    style: TextStyle(color: onPrimary, fontSize: GSize.fontMd),
-                  ),
+                child: BlocConsumer<GroceryBloc, GroceryState>(
+                  listener: (context, state) {
+                    if (state is GroceryDeleteCompletedGroceriesFailure) {
+                      GSnackbar.error(context, state.message);
+                    } else if (state
+                        is GroceryDeleteCompletedGroceriesSuccess) {
+                      GSnackbar.success(
+                        context,
+                        "Cleared all completed groceries.",
+                      );
+                    }
+                  },
+                  builder: (context, state) {
+                    return ElevatedButton(
+                      onPressed: () {
+                        final ownerId = context
+                            .read<AuthCubit>()
+                            .state
+                            .user!
+                            .id;
+
+                        context.read<GroceryBloc>().add(
+                          GroceryDeleteAllCompletedGroceries(ownerId: ownerId),
+                        );
+
+                        context.read<GroceryBloc>().add(
+                          GroceryGetAllGroceries(ownerId: ownerId),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: primary,
+                        padding: .symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: .circular(14),
+                        ),
+                      ),
+                      child: state is GroceryLoading
+                          ? GLoader()
+                          : Text(
+                              'Clear completed items',
+                              style: TextStyle(
+                                color: onPrimary,
+                                fontSize: GSize.fontMd,
+                              ),
+                            ),
+                    );
+                  },
                 ),
               ),
             ],

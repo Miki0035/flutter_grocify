@@ -14,6 +14,7 @@ abstract class GroceryRemoteDatasource {
   });
 
   Future<List<GroceryModel>> getAllUserGroceries({required String ownerId});
+  Future<void> deleteAllUserCompletedGroceries({required String ownerId});
 }
 
 class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
@@ -66,6 +67,34 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
           .toList();
 
       return listGroceryModel;
+    } on AppwriteException catch (_) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteAllUserCompletedGroceries({
+    required String ownerId,
+  }) async {
+    try {
+      final allCompleteGroceries = await db.listRows(
+        databaseId: Env.databaseId,
+        tableId: Env.tableId,
+        queries: [
+          Query.equal('owner_id', ownerId),
+          Query.equal('status', 'completed'),
+        ],
+      );
+
+      await Future.wait(
+        allCompleteGroceries.rows.map((grocery) {
+          return db.deleteRow(
+            databaseId: Env.databaseId,
+            tableId: Env.tableId,
+            rowId: grocery.$id,
+          );
+        }),
+      );
     } on AppwriteException catch (_) {
       rethrow;
     }

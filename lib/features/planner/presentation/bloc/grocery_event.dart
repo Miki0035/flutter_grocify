@@ -32,3 +32,10 @@ final class GroceryGetAllGroceries extends GroceryEvent {
 
   const GroceryGetAllGroceries({required this.ownerId});
 }
+
+// Clearing completed grocery
+final class GroceryDeleteAllCompletedGroceries extends GroceryEvent {
+  final String ownerId;
+
+  const GroceryDeleteAllCompletedGroceries({required this.ownerId});
+}

@@ -41,4 +41,17 @@ class GroceryRepositoryImpl implements GroceryRepository {
       throw Exception(e.toString());
     }
   }
+
+  @override
+  Future<void> deleteAllCompletedUserGroceries({
+    required String ownerId,
+  }) async {
+    try {
+      return await groceryRemoteDataSource.deleteAllUserCompletedGroceries(
+        ownerId: ownerId,
+      );
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
 }
