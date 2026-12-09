@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
-import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/list/presentation/widgets/banner_card.dart';
 import 'package:grocify/features/list/presentation/widgets/item_card.dart';
 import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
@@ -15,13 +15,6 @@ class ListScreen extends StatefulWidget {
 }
 
 class _ListScreenState extends State<ListScreen> {
-  @override
-  void initState() {
-    super.initState();
-    final ownerId = context.read<AuthCubit>().state.user!.id;
-    context.read<GroceryBloc>().add(GroceryGetAllGroceries(ownerId: ownerId));
-  }
-
   @override
   Widget build(BuildContext context) {
     final onSurface = Theme.of(context).colorScheme.onSurface;
@@ -36,7 +29,7 @@ class _ListScreenState extends State<ListScreen> {
           },
           builder: (context, state) {
             if (state is GroceryLoading) {
-              return Center(child: CircularProgressIndicator(color: onSurface));
+              return GLoader();
             } else if (state is GroceryGetAllGrocerySuccess) {
               final totalGroceries = state.groceries.length;
               final totalPending = state.groceries

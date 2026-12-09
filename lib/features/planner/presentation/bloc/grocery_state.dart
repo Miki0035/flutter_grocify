@@ -23,8 +23,6 @@ final class GroceryCreateSuccess extends GroceryState {}
 // Getting all user Grocery
 final class GroceryGetAllGroceryInitial extends GroceryState {}
 
-// final class GroceryGetAllGroceryLoading extends GroceryState {}
-
 final class GroceryGetAllGroceryFailure extends GroceryState {
   final String message;
   const GroceryGetAllGroceryFailure(this.message);

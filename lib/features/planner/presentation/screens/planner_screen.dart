@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/images.dart';
 import 'package:grocify/core/constants/sizes.dart';
+import 'package:grocify/core/utils/show_snackbar.dart';
+import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 import 'package:grocify/features/planner/presentation/widgets/form/planner_form.dart';
 import 'package:grocify/features/planner/presentation/widgets/planner_banner.dart';
 
@@ -19,49 +23,123 @@ class PlannerScreen extends StatelessWidget {
       child: SingleChildScrollView(
         child: Padding(
           padding: .all(18),
-          child: Column(
-            children: [
-              GPlannerBanner(),
+          child: BlocConsumer<GroceryBloc, GroceryState>(
+            listener: (context, state) {
+              if (state is GroceryGetAllGroceryFailure) {
+                GSnackbar.error(context, state.message);
+              }
+            },
+            builder: (context, state) {
+              if (state is GroceryLoading) {
+                return GLoader();
+              } else if (state is GroceryGetAllGrocerySuccess) {
+                final pending = state.groceries
+                    .map((grocery) => grocery.status == "pending")
+                    .toList()
+                    .length;
 
-              // IMAGE CONTAINER
-              SizedBox(height: 24),
+                final hightPriority = state.groceries
+                    .map((grocery) => grocery.category == "high")
+                    .toList()
+                    .length;
 
-              ClipRRect(
-                borderRadius: .circular(24),
-                child: Image.asset(GImages.groceries, fit: .cover),
-              ),
+                final total = state.groceries.length;
 
-              SizedBox(height: 24),
+                return Column(
+                  children: [
+                    GPlannerBanner(
+                      pending: pending,
+                      highPriority: hightPriority,
+                      total: total,
+                    ),
 
-              Row(
-                children: [
-                  DefaultTextStyle(
-                    style: TextStyle(color: onSurface),
-                    child: Column(
-                      crossAxisAlignment: .start,
+                    // IMAGE CONTAINER
+                    SizedBox(height: 24),
+
+                    ClipRRect(
+                      borderRadius: .circular(24),
+                      child: Image.asset(GImages.groceries, fit: .cover),
+                    ),
+
+                    SizedBox(height: 24),
+
+                    Row(
                       children: [
-                        Text(
-                          'BUILD YOUR LIST',
-                          style: TextStyle(
-                            fontSize: GSize.fontMd,
-                            letterSpacing: 1.1,
-                            fontWeight: .w900,
+                        DefaultTextStyle(
+                          style: TextStyle(color: onSurface),
+                          child: Column(
+                            crossAxisAlignment: .start,
+                            children: [
+                              Text(
+                                'BUILD YOUR LIST',
+                                style: TextStyle(
+                                  fontSize: GSize.fontMd,
+                                  letterSpacing: 1.1,
+                                  fontWeight: .w900,
+                                ),
+                              ),
+                              SizedBox(height: 8),
+                              Text(
+                                'Add Items with the right quality, category and urgency.',
+                              ),
+                            ],
                           ),
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          'Add Items with the right quality, category and urgency.',
                         ),
                       ],
                     ),
-                  ),
-                ],
-              ),
 
-              SizedBox(height: 16),
+                    SizedBox(height: 16),
 
-              GPlanForm(),
-            ],
+                    GPlanForm(),
+                  ],
+                );
+              } else {
+                return Column(
+                  children: [
+                    GPlannerBanner(pending: 0, highPriority: 0, total: 0),
+
+                    // IMAGE CONTAINER
+                    SizedBox(height: 24),
+
+                    ClipRRect(
+                      borderRadius: .circular(24),
+                      child: Image.asset(GImages.groceries, fit: .cover),
+                    ),
+
+                    SizedBox(height: 24),
+
+                    Row(
+                      children: [
+                        DefaultTextStyle(
+                          style: TextStyle(color: onSurface),
+                          child: Column(
+                            crossAxisAlignment: .start,
+                            children: [
+                              Text(
+                                'BUILD YOUR LIST',
+                                style: TextStyle(
+                                  fontSize: GSize.fontMd,
+                                  letterSpacing: 1.1,
+                                  fontWeight: .w900,
+                                ),
+                              ),
+                              SizedBox(height: 8),
+                              Text(
+                                'Add Items with the right quality, category and urgency.',
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: 16),
+
+                    GPlanForm(),
+                  ],
+                );
+              }
+            },
           ),
         ),
       ),
