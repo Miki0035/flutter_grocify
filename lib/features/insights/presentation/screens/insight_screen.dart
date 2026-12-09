@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grocify/core/constants/sizes.dart';
+import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_banner_card.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_priority_card.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_progress_bar.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_progress_container.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_stats_container.dart';
+import 'package:grocify/features/planner/domain/entities/grocery.dart';
+import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 
 class InsightScreen extends StatelessWidget {
   const InsightScreen({super.key});
@@ -21,6 +25,31 @@ class InsightScreen extends StatelessWidget {
     final primary = Theme.of(context).colorScheme.primary;
     final onPrimary = Theme.of(context).colorScheme.onPrimary;
 
+    // User
+    final user = context.read<AuthCubit>().state.user;
+    final groceryState = context.read<GroceryBloc>().state;
+    final groceries = switch (groceryState) {
+      GroceryGetAllGrocerySuccess(:final groceries) => groceries,
+      _ => <Grocery>[],
+    };
+
+    final totalHighPriority = groceries
+        .where(
+          (grocery) =>
+              grocery.priority == "high" && grocery.status == "pending",
+        )
+        .toList()
+        .length;
+
+    final completed = groceries
+        .where((grocery) => grocery.status == "completed")
+        .length;
+    final pending = groceries
+        .where((grocery) => grocery.status == "pending")
+        .length;
+
+    final completionRate = (completed / (completed + pending)) * 100;
+
     return SafeArea(
       child: SingleChildScrollView(
         child: Container(
@@ -28,17 +57,17 @@ class InsightScreen extends StatelessWidget {
           decoration: BoxDecoration(color: backgroundColor),
           child: Column(
             children: [
-              GInsightUserInfo(),
+              GInsightUserInfo(username: user!.name, email: user.email),
               SizedBox(height: 24),
 
-              GInsightStats(),
+              GInsightStats(groceries: groceries),
               SizedBox(height: 20),
 
               GInsightProgressIndicator(
                 progressColor: primary,
                 amountColor: primary,
                 type: 'Completion rate',
-                amount: '45%',
+                amount: '$completionRate%',
                 hasBorder: true,
                 hasPadding: true,
                 padding: 8,
@@ -47,11 +76,11 @@ class InsightScreen extends StatelessWidget {
 
               SizedBox(height: 20),
 
-              GInsightProgressCategoryContainer(),
+              GInsightProgressCategoryContainer(groceries: groceries),
 
               SizedBox(height: 18),
 
-              GInsightPriorityCard(),
+              GInsightPriorityCard(totalHighPriority: totalHighPriority),
 
               // CLEAR BUTTON
               Container(

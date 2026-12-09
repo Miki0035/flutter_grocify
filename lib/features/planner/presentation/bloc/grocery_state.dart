@@ -4,7 +4,7 @@ sealed class GroceryState extends Equatable {
   const GroceryState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 // Creating a Grocery
@@ -32,4 +32,7 @@ final class GroceryGetAllGrocerySuccess extends GroceryState {
   final List<Grocery> groceries;
 
   const GroceryGetAllGrocerySuccess(this.groceries);
+
+  @override
+  List<Object> get props => [groceries];
 }

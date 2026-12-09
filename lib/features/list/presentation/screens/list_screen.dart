@@ -33,12 +33,12 @@ class _ListScreenState extends State<ListScreen> {
             } else if (state is GroceryGetAllGrocerySuccess) {
               final totalGroceries = state.groceries.length;
               final totalPending = state.groceries
-                  .map((grocery) => grocery.status == "pending")
+                  .where((grocery) => grocery.status == "pending")
                   .toList()
                   .length;
 
               final totalCompleted = state.groceries
-                  .map((grocery) => grocery.status == "completed")
+                  .where((grocery) => grocery.status == "completed")
                   .toList()
                   .length;
 

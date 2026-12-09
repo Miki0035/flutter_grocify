@@ -29,13 +29,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDatasource {
   @override
   Future<User> signInWithGoogle() async {
     // Just For Web
-    // final origin = Uri.base.origin;
+    final origin = Uri.base.origin;
 
     await account.createOAuth2Session(
       provider: OAuthProvider.google,
       // JUST FOR WEB
-      // success: '$origin/auth.html',
-      // failure: '$origin/auth.html',
+      success: '$origin/auth.html',
+      failure: '$origin/auth.html',
     );
     return await account.get();
   }

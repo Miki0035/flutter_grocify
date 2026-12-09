@@ -79,9 +79,9 @@ class _GPlanFormState extends State<GPlanForm> {
       context.read<GroceryBloc>().add(
         GroceryCreate(
           name: name,
-          category: selectedCategory.value,
+          category: selectedCategory.value.toLowerCase(),
           quantity: quantity,
-          priority: selectedPriority.value,
+          priority: selectedPriority.value.toLowerCase(),
           ownerId: ownerId,
           status: "pending",
         ),

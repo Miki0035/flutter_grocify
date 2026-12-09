@@ -4,7 +4,9 @@ import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/common/widgets/chip.dart';
 
 class GInsightPriorityCard extends StatelessWidget {
-  const GInsightPriorityCard({super.key});
+  const GInsightPriorityCard({super.key, required this.totalHighPriority});
+
+  final int totalHighPriority;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +41,7 @@ class GInsightPriorityCard extends StatelessWidget {
                 ),
 
                 Text(
-                  '3',
+                  '$totalHighPriority',
                   style: TextStyle(
                     fontSize: GSize.fontXl * 1.3,
                     fontWeight: .w800,

@@ -34,12 +34,12 @@ class PlannerScreen extends StatelessWidget {
                 return GLoader();
               } else if (state is GroceryGetAllGrocerySuccess) {
                 final pending = state.groceries
-                    .map((grocery) => grocery.status == "pending")
+                    .where((grocery) => grocery.status == "pending")
                     .toList()
                     .length;
 
-                final hightPriority = state.groceries
-                    .map((grocery) => grocery.category == "high")
+                final highPriority = state.groceries
+                    .where((grocery) => grocery.priority == "high")
                     .toList()
                     .length;
 
@@ -49,7 +49,7 @@ class PlannerScreen extends StatelessWidget {
                   children: [
                     GPlannerBanner(
                       pending: pending,
-                      highPriority: hightPriority,
+                      highPriority: highPriority,
                       total: total,
                     ),
 

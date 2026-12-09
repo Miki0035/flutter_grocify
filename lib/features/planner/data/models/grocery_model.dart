@@ -2,7 +2,7 @@ import 'package:appwrite/models.dart';
 import 'package:grocify/features/planner/domain/entities/grocery.dart';
 
 class GroceryModel extends Grocery {
-  GroceryModel({
+  const GroceryModel({
     required super.id,
     required super.name,
     required super.quantity,
