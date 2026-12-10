@@ -7,6 +7,8 @@ class GroceryState extends Equatable {
   final bool isCreating;
   final bool isDeleting;
 
+  final bool hasLoadedGroceries;
+
   final String? updatingGroceryId;
 
   final String? errorMessage;
@@ -17,6 +19,7 @@ class GroceryState extends Equatable {
     this.isFetching = false,
     this.isCreating = false,
     this.isDeleting = false,
+    this.hasLoadedGroceries = false,
     this.updatingGroceryId,
     this.errorMessage,
     this.successMessage,
@@ -27,6 +30,7 @@ class GroceryState extends Equatable {
     bool? isFetching,
     bool? isCreating,
     bool? isDeleting,
+    bool? hasLoadedGroceries,
     String? updatingGroceryId,
     bool clearUpdatingGroceryId = false,
     String? errorMessage,
@@ -38,6 +42,7 @@ class GroceryState extends Equatable {
       isFetching: isFetching ?? this.isFetching,
       isCreating: isCreating ?? this.isCreating,
       isDeleting: isDeleting ?? this.isDeleting,
+      hasLoadedGroceries: hasLoadedGroceries ?? this.hasLoadedGroceries,
       updatingGroceryId: clearUpdatingGroceryId
           ? null
           : updatingGroceryId ?? this.updatingGroceryId,

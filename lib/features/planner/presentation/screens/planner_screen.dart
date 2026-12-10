@@ -23,14 +23,12 @@ class PlannerScreen extends StatelessWidget {
           padding: .all(18),
           child: BlocConsumer<GroceryBloc, GroceryState>(
             listener: (context, state) {
-              if (state is GroceryGetAllGroceryFailure) {
-                GSnackbar.error(context, state.message);
+              if (state.errorMessage != null) {
+                GSnackbar.error(context, state.errorMessage!);
               }
             },
             builder: (context, state) {
-              final groceries = state is GroceryGetAllGrocerySuccess
-                  ? state.groceries
-                  : <Grocery>[];
+              final groceries = state.groceries;
               final pending = groceries
                   .where((grocery) => grocery.status == "pending")
                   .toList()

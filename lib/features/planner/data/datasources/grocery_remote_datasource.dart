@@ -60,10 +60,7 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
       final allGroceries = await db.listRows(
         databaseId: Env.databaseId,
         tableId: Env.tableId,
-        queries: [
-          Query.equal('owner_id', ownerId),
-          Query.equal('status', 'pending'),
-        ],
+        queries: [Query.equal('owner_id', ownerId)],
       );
 
       final listGroceryModel = allGroceries.rows

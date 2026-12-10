@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/sizes.dart';
+import 'package:grocify/core/utils/converters.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
 import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_user_info_banner_card.dart';
@@ -37,10 +38,10 @@ class InsightScreen extends StatelessWidget {
           decoration: BoxDecoration(color: backgroundColor),
           child: BlocConsumer<GroceryBloc, GroceryState>(
             listener: (context, state) {
-              if (state is GroceryDeleteCompletedStatusFailure) {
-                GSnackbar.error(context, state.message);
-              } else if (state is GroceryDeleteUserStatusCompletedSuccess) {
-                GSnackbar.success(context, "Cleared all completed groceries.");
+              if (state.errorMessage != null) {
+                GSnackbar.error(context, state.errorMessage!);
+              } else if (state.successMessage != null) {
+                GSnackbar.success(context, state.successMessage!);
                 context.read<GroceryBloc>().add(
                   GroceryGetAllGroceries(ownerId: user!.id),
                 );
@@ -48,10 +49,7 @@ class InsightScreen extends StatelessWidget {
             },
 
             builder: (context, state) {
-              final groceries = switch (state) {
-                GroceryGetAllGrocerySuccess(:final groceries) => groceries,
-                _ => <Grocery>[],
-              };
+              final groceries = state.groceries;
 
               final totalHighPriority = groceries
                   .where(
@@ -69,9 +67,10 @@ class InsightScreen extends StatelessWidget {
                   .where((grocery) => grocery.status == "pending")
                   .length;
 
-              final completionRate = completed + pending == 0
-                  ? 0
-                  : (completed / (completed + pending)) * 100;
+              final completionRate = calculateCompletionRate(
+                completed: completed,
+                pending: pending,
+              );
 
               return Column(
                 children: [
@@ -85,11 +84,11 @@ class InsightScreen extends StatelessWidget {
                     progressColor: primary,
                     amountColor: primary,
                     type: 'Completion rate',
-                    amount: '$completionRate%',
+                    amount: '${(completionRate * 100).toStringAsFixed(0)}%',
                     hasBorder: true,
                     hasPadding: true,
                     padding: 8,
-                    value: 0.4,
+                    value: completionRate,
                   ),
 
                   SizedBox(height: 20),
@@ -105,11 +104,15 @@ class InsightScreen extends StatelessWidget {
                     width: width * 0.8,
                     padding: .symmetric(vertical: 24),
                     child: ElevatedButton(
-                      onPressed: () {
-                        context.read<GroceryBloc>().add(
-                          GroceryDeleteAllCompletedGroceries(ownerId: user.id),
-                        );
-                      },
+                      onPressed: state.isDeleting
+                          ? null
+                          : () {
+                              context.read<GroceryBloc>().add(
+                                GroceryDeleteAllCompletedGroceries(
+                                  ownerId: user.id,
+                                ),
+                              );
+                            },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: primary,
                         padding: .symmetric(vertical: 14),
@@ -117,8 +120,12 @@ class InsightScreen extends StatelessWidget {
                           borderRadius: .circular(14),
                         ),
                       ),
-                      child: state is GroceryDeleting
-                          ? GLoader()
+                      child: state.isDeleting
+                          ? SizedBox(
+                              width: GSize.iconLg,
+                              height: GSize.iconLg,
+                              child: GLoader(),
+                            )
                           : Text(
                               'Clear completed items',
                               style: TextStyle(

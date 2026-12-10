@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:grocify/core/constants/colors.dart';
+import 'package:grocify/core/utils/utils.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_progress_bar.dart';
 import 'package:grocify/features/planner/domain/entities/grocery.dart';
 
@@ -7,7 +8,7 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
   const GInsightProgressCategoryContainer({super.key, required this.groceries});
   final List<Grocery> groceries;
 
-  int getCategoryCount(String category) {
+  int getCompletedCategoryCount(String category) {
     return groceries
         .where((grocery) => grocery.category == category)
         .toList()
@@ -31,19 +32,19 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
     final surface = Theme.of(context).colorScheme.surface;
     // DATA
 
-    final totalDairy = getCategoryCount("dairy");
+    final totalDairy = getCompletedCategoryCount("dairy");
     final diaryPending = getPendingCategoryCount("dairy");
 
-    final totalProduce = getCategoryCount("produce");
+    final totalProduce = getCompletedCategoryCount("produce");
     final producePending = getPendingCategoryCount("produce");
 
-    final totalSnacks = getCategoryCount("snacks");
+    final totalSnacks = getCompletedCategoryCount("snacks");
     final snacksPending = getPendingCategoryCount("snacks");
 
-    final totalPantry = getCategoryCount("pantry");
+    final totalPantry = getCompletedCategoryCount("pantry");
     final pantryPending = getPendingCategoryCount("pantry");
 
-    final totalBakery = getCategoryCount("bakery");
+    final totalBakery = getCompletedCategoryCount("bakery");
     final bakeryPending = getPendingCategoryCount("bakery");
 
     return Container(
@@ -73,14 +74,22 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
             progressColor: GrocifyBrand.progressBlue,
             type: 'Dairy',
             amount: '$totalDairy',
-            value: diaryPending / totalDairy,
+            // value: diaryPending / totalDairy,
+            value: calculateCompletionRate(
+              completed: totalDairy,
+              pending: diaryPending,
+            ),
           ),
           // PRODUCE
           GInsightProgressIndicator(
             progressColor: GrocifyBrand.progressGreen,
             type: 'Produce',
             amount: '$totalProduce',
-            value: producePending / totalProduce,
+            // value: producePending / totalProduce,
+            value: calculateCompletionRate(
+              completed: totalProduce,
+              pending: producePending,
+            ),
           ),
 
           // SNACKS
@@ -88,21 +97,33 @@ class GInsightProgressCategoryContainer extends StatelessWidget {
             progressColor: GrocifyBrand.progressPink,
             type: 'Snacks',
             amount: '$totalSnacks',
-            value: snacksPending / totalSnacks,
+            // value: snacksPending / totalSnacks,
+            value: calculateCompletionRate(
+              completed: totalSnacks,
+              pending: snacksPending,
+            ),
           ),
           // PANTRY
           GInsightProgressIndicator(
             progressColor: GrocifyBrand.progressPurple,
             type: 'Pantry',
             amount: '$totalPantry',
-            value: pantryPending / totalPantry,
+            // value: pantryPending / totalPantry,
+            value: calculateCompletionRate(
+              completed: totalPantry,
+              pending: pantryPending,
+            ),
           ),
           // BACKERY
           GInsightProgressIndicator(
             progressColor: GrocifyBrand.progressAmber,
             type: 'Bakery',
             amount: '$totalBakery',
-            value: bakeryPending / totalBakery,
+            // value: bakeryPending / totalBakery,
+            value: calculateCompletionRate(
+              completed: totalBakery,
+              pending: bakeryPending,
+            ),
           ),
         ],
       ),

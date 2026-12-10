@@ -33,19 +33,43 @@ class _ListScreenState extends State<ListScreen> {
             final totalGroceries = groceries.length;
             final totalPending = groceries
                 .where((grocery) => grocery.status == "pending")
-                .toList()
-                .length;
+                .toList();
 
             final totalCompleted = groceries
                 .where((grocery) => grocery.status == "completed")
                 .toList()
                 .length;
 
+            // Still loading
+            if (!state.hasLoadedGroceries) {
+              return Center(child: GLoader());
+            }
+
+            if (totalPending.isEmpty) {
+              return Padding(
+                padding: .symmetric(vertical: 14),
+                child: Column(
+                  children: [
+                    // Banner
+                    GBannerCard(totalPending: 0, totalCompleted: 0),
+                    SizedBox(height: 14),
+                    Text(
+                      'You have no active groceries',
+                      style: TextStyle(
+                        fontSize: GSize.fontLg,
+                        color: onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+
             return Column(
               children: [
                 // Banner
                 GBannerCard(
-                  totalPending: totalPending,
+                  totalPending: totalPending.length,
                   totalCompleted: totalCompleted,
                 ),
 
@@ -67,30 +91,18 @@ class _ListScreenState extends State<ListScreen> {
                   ),
                 ),
 
-                totalGroceries == 0
-                    ? Padding(
-                        padding: .symmetric(vertical: 12),
-                        child: Text(
-                          'You have no active grocieries',
-                          style: TextStyle(
-                            fontSize: GSize.fontLg,
-                            color: onSurface,
-                          ),
-                        ),
-                      )
-                    : Expanded(
-                        child: ListView.separated(
-                          shrinkWrap: true,
+                Expanded(
+                  child: ListView.separated(
+                    shrinkWrap: true,
 
-                          itemCount: totalGroceries,
-                          separatorBuilder: (context, _) =>
-                              SizedBox(height: 14),
-                          itemBuilder: (context, index) {
-                            final grocery = groceries[index];
-                            return GItemCard(grocery: grocery);
-                          },
-                        ),
-                      ),
+                    itemCount: totalPending.length,
+                    separatorBuilder: (context, _) => SizedBox(height: 14),
+                    itemBuilder: (context, index) {
+                      final grocery = totalPending[index];
+                      return GItemCard(grocery: grocery);
+                    },
+                  ),
+                ),
               ],
             );
           },

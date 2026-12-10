@@ -34,7 +34,9 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
   }
 
   void _onCreateGrocery(GroceryCreate event, Emitter<GroceryState> emit) async {
-    emit(GroceryCreating());
+    // emit(GroceryCreating());
+    emit(state.copyWith(isCreating: true, clearMessages: true));
+
     try {
       await _createGrocery(
         CreateGroceryParams(
@@ -46,9 +48,17 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
           ownerId: event.ownerId,
         ),
       );
-      emit(GroceryCreateSuccess());
+      emit(
+        state.copyWith(
+          isCreating: false,
+          successMessage: 'Grocery successfully created.',
+        ),
+      );
+
+      // emit(GroceryCreateSuccess());
     } catch (e) {
-      emit(GroceryCreateFailure(e.toString()));
+      // emit(GroceryCreateFailure(e.toString()));
+      emit(state.copyWith(isCreating: false, errorMessage: e.toString()));
     }
   }
 
@@ -65,7 +75,7 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
         state.copyWith(
           groceries: groceries,
           isFetching: false,
-          successMessage: 'Fetched all groceries',
+          hasLoadedGroceries: true,
         ),
       );
 
@@ -76,6 +86,7 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
         state.copyWith(
           groceries: [],
           isFetching: false,
+          hasLoadedGroceries: true,
           errorMessage: e.toString(),
         ),
       );
@@ -86,12 +97,21 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
     GroceryDeleteAllCompletedGroceries event,
     Emitter<GroceryState> emit,
   ) async {
-    emit(GroceryDeleting());
+    // emit(GroceryDeleting());
+    emit(state.copyWith(isDeleting: true, clearMessages: true));
+
     try {
       await _deleteAllCompletedGroceries(event.ownerId);
       emit(GroceryDeleteUserStatusCompletedSuccess());
+      emit(
+        state.copyWith(
+          isDeleting: false,
+          successMessage: 'Cleared all completed groceries',
+        ),
+      );
     } catch (e) {
-      emit(GroceryDeleteCompletedStatusFailure(e.toString()));
+      emit(state.copyWith(isDeleting: false, errorMessage: e.toString()));
+      // emit(GroceryDeleteCompletedStatusFailure(e.toString()));
     }
   }
 

@@ -125,9 +125,9 @@ class _GPlanFormState extends State<GPlanForm> {
 
     return BlocConsumer<GroceryBloc, GroceryState>(
       listener: (context, state) {
-        if (state is GroceryCreateFailure) {
-          GSnackbar.error(context, state.message);
-        } else if (state is GroceryCreateSuccess) {
+        if (state.errorMessage != null) {
+          GSnackbar.error(context, state.errorMessage!);
+        } else if (state.successMessage != null) {
           GSnackbar.success(context, "Grocery item created");
           itemNameController.clear();
           quantityController.clear();
@@ -138,8 +138,6 @@ class _GPlanFormState extends State<GPlanForm> {
         }
       },
       builder: (context, state) {
-        final isCreating = state is GroceryCreating;
-
         return Form(
           key: formKey,
           child: Container(
@@ -331,8 +329,12 @@ class _GPlanFormState extends State<GPlanForm> {
                       padding: .symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(borderRadius: .circular(8)),
                     ),
-                    child: isCreating
-                        ? GLoader()
+                    child: state.isCreating
+                        ? SizedBox(
+                            width: GSize.iconLg,
+                            height: GSize.iconLg,
+                            child: GLoader(),
+                          )
                         : Text(
                             'Create',
                             style: TextStyle(

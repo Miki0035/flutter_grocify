@@ -164,7 +164,13 @@ class GSeverityIndicatorContainer extends StatelessWidget {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 shape: RoundedRectangleBorder(borderRadius: .circular(8)),
               ),
-              icon: isUpdating ? GLoader() : Icon(Icons.delete),
+              icon: isUpdating
+                  ? SizedBox(
+                      width: GSize.iconSm,
+                      height: GSize.iconSm,
+                      child: GLoader(),
+                    )
+                  : Icon(Icons.delete),
             );
           },
         ),
