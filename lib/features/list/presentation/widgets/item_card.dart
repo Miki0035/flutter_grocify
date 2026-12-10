@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
-import 'package:grocify/core/utils/converters.dart';
+import 'package:grocify/core/utils/utils.dart';
 import 'package:grocify/core/utils/severity_color.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
 import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';

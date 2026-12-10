@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/sizes.dart';
-import 'package:grocify/core/utils/converters.dart';
+import 'package:grocify/core/utils/utils.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
 import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_user_info_banner_card.dart';
@@ -10,7 +10,6 @@ import 'package:grocify/features/insights/presentation/widgets/insight_priority_
 import 'package:grocify/features/insights/presentation/widgets/insight_progress_bar.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_progress_container.dart';
 import 'package:grocify/features/insights/presentation/widgets/insight_stats_container.dart';
-import 'package:grocify/features/planner/domain/entities/grocery.dart';
 import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 
 class InsightScreen extends StatelessWidget {
