@@ -37,10 +37,9 @@ class InsightScreen extends StatelessWidget {
           decoration: BoxDecoration(color: backgroundColor),
           child: BlocConsumer<GroceryBloc, GroceryState>(
             listener: (context, state) {
-              if (state is GroceryDeleteCompletedGroceriesFailure) {
+              if (state is GroceryDeleteCompletedStatusFailure) {
                 GSnackbar.error(context, state.message);
-              } else if (state
-                  is GroceryDeleteAllUserCompletedGroceriesSuccess) {
+              } else if (state is GroceryDeleteUserStatusCompletedSuccess) {
                 GSnackbar.success(context, "Cleared all completed groceries.");
                 context.read<GroceryBloc>().add(
                   GroceryGetAllGroceries(ownerId: user!.id),

@@ -54,4 +54,13 @@ class GroceryRepositoryImpl implements GroceryRepository {
       throw Exception(e.toString());
     }
   }
+
+  @override
+  Future<void> updateGroceryStatusById({required String id}) async {
+    try {
+      return await groceryRemoteDataSource.updateGroceryStatusById(id: id);
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
 }

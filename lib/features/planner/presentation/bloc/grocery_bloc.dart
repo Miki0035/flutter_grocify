@@ -5,6 +5,7 @@ import 'package:grocify/features/planner/domain/params/create_grocery_params.dar
 import 'package:grocify/features/planner/domain/usecases/create_grocery.dart';
 import 'package:grocify/features/planner/domain/usecases/delete_all_completed_groceries.dart';
 import 'package:grocify/features/planner/domain/usecases/get_all_user_groceries.dart';
+import 'package:grocify/features/planner/domain/usecases/update_grocery_status_by_id.dart';
 
 part 'grocery_event.dart';
 part 'grocery_state.dart';
@@ -14,18 +15,22 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
   final CreateGrocery _createGrocery;
   final GetAllUserGroceries _getAllUserGroceries;
   final DeleteAllCompletedGroceries _deleteAllCompletedGroceries;
+  final UpdateGroceryStatusById _updateGroceryStatusById;
 
   GroceryBloc({
     required CreateGrocery createGrocery,
     required GetAllUserGroceries getAllUserGroceries,
     required DeleteAllCompletedGroceries deleteAllCompletedGroceries,
-  }) : _createGrocery = createGrocery,
+    required UpdateGroceryStatusById updateGroceryStatusById,
+  }) : _updateGroceryStatusById = updateGroceryStatusById,
+       _createGrocery = createGrocery,
        _getAllUserGroceries = getAllUserGroceries,
        _deleteAllCompletedGroceries = deleteAllCompletedGroceries,
        super(GroceryInitial()) {
     on<GroceryCreate>(_onCreateGrocery);
     on<GroceryGetAllGroceries>(_onGetAllUserGroceries);
     on<GroceryDeleteAllCompletedGroceries>(_onDeleteAllCompletedGroceries);
+    on<GroceryUpdateUserGroceryStatus>(_onUpdateUserGroceryStatus);
   }
 
   void _onCreateGrocery(GroceryCreate event, Emitter<GroceryState> emit) async {
@@ -51,12 +56,29 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
     GroceryGetAllGroceries event,
     Emitter<GroceryState> emit,
   ) async {
-    emit(GroceryFetching());
+    // emit(GroceryFetching());
+    emit(state.copyWith(isFetching: true, clearMessages: true));
+
     try {
       final groceries = await _getAllUserGroceries(event.ownerId);
-      emit(GroceryGetAllGrocerySuccess(groceries));
+      emit(
+        state.copyWith(
+          groceries: groceries,
+          isFetching: false,
+          successMessage: 'Fetched all groceries',
+        ),
+      );
+
+      // emit(GroceryGetAllGrocerySuccess(groceries));
     } catch (e) {
-      emit(GroceryGetAllGroceryFailure(e.toString()));
+      // emit(GroceryGetAllGroceryFailure(e.toString()));
+      emit(
+        state.copyWith(
+          groceries: [],
+          isFetching: false,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 
@@ -67,9 +89,40 @@ class GroceryBloc extends Bloc<GroceryEvent, GroceryState> {
     emit(GroceryDeleting());
     try {
       await _deleteAllCompletedGroceries(event.ownerId);
-      emit(GroceryDeleteAllUserCompletedGroceriesSuccess());
+      emit(GroceryDeleteUserStatusCompletedSuccess());
     } catch (e) {
-      emit(GroceryDeleteCompletedGroceriesFailure(e.toString()));
+      emit(GroceryDeleteCompletedStatusFailure(e.toString()));
+    }
+  }
+
+  void _onUpdateUserGroceryStatus(
+    GroceryUpdateUserGroceryStatus event,
+    Emitter<GroceryState> emit,
+  ) async {
+    emit(state.copyWith(updatingGroceryId: event.id, clearMessages: true));
+
+    // emit(GroceryUpdatingStatus());
+    try {
+      await _updateGroceryStatusById(event.id);
+      final updatedGroceries = state.groceries
+          .where((grocery) => grocery.id != event.id)
+          .toList();
+      // emit(GroceryUpdateStatusSuccess());
+      emit(
+        state.copyWith(
+          groceries: updatedGroceries,
+          clearUpdatingGroceryId: true,
+          successMessage: 'Grocery completed',
+        ),
+      );
+    } catch (e) {
+      // emit(GroceryUpdatingGroceryStatusFailure(e.toString()));
+      emit(
+        state.copyWith(
+          clearUpdatingGroceryId: true,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 }

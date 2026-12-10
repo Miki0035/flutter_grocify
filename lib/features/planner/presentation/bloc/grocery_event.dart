@@ -39,3 +39,10 @@ final class GroceryDeleteAllCompletedGroceries extends GroceryEvent {
 
   const GroceryDeleteAllCompletedGroceries({required this.ownerId});
 }
+
+// Updating grocery status
+final class GroceryUpdateUserGroceryStatus extends GroceryEvent {
+  final String id;
+
+  const GroceryUpdateUserGroceryStatus({required this.id});
+}

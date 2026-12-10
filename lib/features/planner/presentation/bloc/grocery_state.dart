@@ -1,10 +1,61 @@
 part of 'grocery_bloc.dart';
 
-sealed class GroceryState extends Equatable {
-  const GroceryState();
+class GroceryState extends Equatable {
+  final List<Grocery> groceries;
+
+  final bool isFetching;
+  final bool isCreating;
+  final bool isDeleting;
+
+  final String? updatingGroceryId;
+
+  final String? errorMessage;
+  final String? successMessage;
+
+  const GroceryState({
+    this.groceries = const [],
+    this.isFetching = false,
+    this.isCreating = false,
+    this.isDeleting = false,
+    this.updatingGroceryId,
+    this.errorMessage,
+    this.successMessage,
+  });
+
+  GroceryState copyWith({
+    List<Grocery>? groceries,
+    bool? isFetching,
+    bool? isCreating,
+    bool? isDeleting,
+    String? updatingGroceryId,
+    bool clearUpdatingGroceryId = false,
+    String? errorMessage,
+    String? successMessage,
+    bool clearMessages = false,
+  }) {
+    return GroceryState(
+      groceries: groceries ?? this.groceries,
+      isFetching: isFetching ?? this.isFetching,
+      isCreating: isCreating ?? this.isCreating,
+      isDeleting: isDeleting ?? this.isDeleting,
+      updatingGroceryId: clearUpdatingGroceryId
+          ? null
+          : updatingGroceryId ?? this.updatingGroceryId,
+      errorMessage: clearMessages ? null : errorMessage,
+      successMessage: clearMessages ? null : successMessage,
+    );
+  }
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [
+    groceries,
+    isFetching,
+    isCreating,
+    isDeleting,
+    updatingGroceryId,
+    errorMessage,
+    successMessage,
+  ];
 }
 
 final class GroceryInitial extends GroceryState {}
@@ -38,15 +89,26 @@ final class GroceryGetAllGrocerySuccess extends GroceryState {
   List<Object> get props => [groceries];
 }
 
-// Deleting operation
+// Deleting Completed Grocery operation
 
 final class GroceryDeleting extends GroceryState {}
 
-final class GroceryDeleteAllUserCompletedGroceriesSuccess
-    extends GroceryState {}
+final class GroceryDeleteUserStatusCompletedSuccess extends GroceryState {}
 
-final class GroceryDeleteCompletedGroceriesFailure extends GroceryState {
+final class GroceryDeleteCompletedStatusFailure extends GroceryState {
   final String message;
 
-  const GroceryDeleteCompletedGroceriesFailure(this.message);
+  const GroceryDeleteCompletedStatusFailure(this.message);
+}
+
+// Updating Single Grocery operation
+
+final class GroceryUpdatingStatus extends GroceryState {}
+
+final class GroceryUpdateStatusSuccess extends GroceryState {}
+
+final class GroceryUpdatingGroceryStatusFailure extends GroceryState {
+  final String message;
+
+  const GroceryUpdatingGroceryStatusFailure(this.message);
 }
