@@ -6,7 +6,6 @@ import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/utils.dart';
 import 'package:grocify/core/utils/severity_color.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
-import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/list/presentation/widgets/add_remove_button.dart';
 import 'package:grocify/core/common/widgets/chip.dart';
 import 'package:grocify/features/planner/domain/entities/grocery.dart';

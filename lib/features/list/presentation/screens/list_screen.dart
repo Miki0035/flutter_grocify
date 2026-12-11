@@ -5,7 +5,6 @@ import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
 import 'package:grocify/features/list/presentation/widgets/banner_card.dart';
 import 'package:grocify/features/list/presentation/widgets/item_card.dart';
-import 'package:grocify/features/planner/domain/entities/grocery.dart';
 import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 
 class ListScreen extends StatefulWidget {
