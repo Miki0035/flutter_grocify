@@ -13,7 +13,9 @@ import 'package:grocify/features/planner/data/datasources/grocery_remote_datasou
 import 'package:grocify/features/planner/data/repositories/grocery_repository_impl.dart';
 import 'package:grocify/features/planner/domain/repositories/grocery_repository.dart';
 import 'package:grocify/features/planner/domain/usecases/create_grocery.dart';
+import 'package:grocify/features/planner/domain/usecases/delete_all_completed_groceries.dart';
 import 'package:grocify/features/planner/domain/usecases/get_all_user_groceries.dart';
+import 'package:grocify/features/planner/domain/usecases/update_grocery_status_by_id.dart';
 import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 
 part 'init_dependencies.main.dart';

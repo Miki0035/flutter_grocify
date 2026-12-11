@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
-import 'package:grocify/core/utils/converters.dart';
+import 'package:grocify/core/utils/utils.dart';
 import 'package:grocify/core/utils/severity_color.dart';
+import 'package:grocify/core/utils/show_snackbar.dart';
+import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/list/presentation/widgets/add_remove_button.dart';
 import 'package:grocify/core/common/widgets/chip.dart';
 import 'package:grocify/features/planner/domain/entities/grocery.dart';
+import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 
 class GItemCard extends StatelessWidget {
   const GItemCard({super.key, required this.grocery});
@@ -89,6 +94,7 @@ class GItemCard extends StatelessWidget {
             // LEFT PRIORITY + DELETE
             GSeverityIndicatorContainer(
               level: getSeverityLevel(priority: grocery.priority.toLowerCase()),
+              id: grocery.id,
             ),
           ],
         ),
@@ -98,9 +104,15 @@ class GItemCard extends StatelessWidget {
 }
 
 class GSeverityIndicatorContainer extends StatelessWidget {
-  const GSeverityIndicatorContainer({super.key, required this.level});
+  const GSeverityIndicatorContainer({
+    super.key,
+    required this.level,
+    required this.id,
+  });
 
   final SeverityLevel level;
+  final String id;
+
   @override
   Widget build(BuildContext context) {
     final colors = SeverityPalette.of(context, level: level);
@@ -124,18 +136,43 @@ class GSeverityIndicatorContainer extends StatelessWidget {
 
         SizedBox(width: 10),
 
-        IconButton(
-          iconSize: GSize.iconMd,
-          alignment: .center,
-          style: IconButton.styleFrom(
-            backgroundColor: iconBgColor,
-            foregroundColor: GrocifyLightColors.darkRed,
-            minimumSize: Size(32, 32),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            shape: RoundedRectangleBorder(borderRadius: .circular(8)),
-          ),
-          onPressed: () {},
-          icon: Icon(Icons.delete),
+        BlocConsumer<GroceryBloc, GroceryState>(
+          listener: (context, state) {
+            if (state.errorMessage != null) {
+              GSnackbar.error(context, state.errorMessage!);
+            } else if (state.successMessage != null) {
+              GSnackbar.success(context, state.successMessage!);
+            }
+          },
+          builder: (context, state) {
+            final isUpdating = state.updatingGroceryId == id;
+
+            return IconButton(
+              onPressed: isUpdating
+                  ? null
+                  : () {
+                      context.read<GroceryBloc>().add(
+                        GroceryUpdateUserGroceryStatus(id: id),
+                      );
+                    },
+              iconSize: GSize.iconMd,
+              alignment: .center,
+              style: IconButton.styleFrom(
+                backgroundColor: iconBgColor,
+                foregroundColor: GrocifyLightColors.darkRed,
+                minimumSize: Size(32, 32),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: RoundedRectangleBorder(borderRadius: .circular(8)),
+              ),
+              icon: isUpdating
+                  ? SizedBox(
+                      width: GSize.iconSm,
+                      height: GSize.iconSm,
+                      child: GLoader(),
+                    )
+                  : Icon(Icons.delete),
+            );
+          },
         ),
       ],
     );

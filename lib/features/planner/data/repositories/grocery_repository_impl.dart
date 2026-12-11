@@ -13,6 +13,7 @@ class GroceryRepositoryImpl implements GroceryRepository {
     required int quantity,
     required String category,
     required String priority,
+    required String status,
     required String ownerId,
   }) async {
     try {
@@ -21,6 +22,7 @@ class GroceryRepositoryImpl implements GroceryRepository {
         quantity: quantity,
         category: category,
         priority: priority,
+        status: status,
         ownerId: ownerId,
       );
       return response;
@@ -35,6 +37,28 @@ class GroceryRepositoryImpl implements GroceryRepository {
       return await groceryRemoteDataSource.getAllUserGroceries(
         ownerId: ownerId,
       );
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
+
+  @override
+  Future<void> deleteAllCompletedUserGroceries({
+    required String ownerId,
+  }) async {
+    try {
+      return await groceryRemoteDataSource.deleteAllUserCompletedGroceries(
+        ownerId: ownerId,
+      );
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
+
+  @override
+  Future<void> updateGroceryStatusById({required String id}) async {
+    try {
+      return await groceryRemoteDataSource.updateGroceryStatusById(id: id);
     } catch (e) {
       throw Exception(e.toString());
     }

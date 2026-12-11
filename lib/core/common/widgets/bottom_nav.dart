@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widget_previews.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grocify/core/constants/images.dart';
+import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/insights/presentation/screens/insight_screen.dart';
 import 'package:grocify/features/list/presentation/screens/list_screen.dart';
+import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 import 'package:grocify/features/planner/presentation/screens/planner_screen.dart';
 
 class BottomNav extends StatefulWidget {
-  @Preview(name: 'Bottom Nav')
   const BottomNav({super.key});
 
   @override
@@ -17,6 +18,13 @@ class _BottomNavState extends State<BottomNav> {
   int _currentPageIndex = 0;
 
   final _screens = [ListScreen(), PlannerScreen(), InsightScreen()];
+
+  @override
+  void initState() {
+    super.initState();
+    final ownerId = context.read<AuthCubit>().state.user!.id;
+    context.read<GroceryBloc>().add(GroceryGetAllGroceries(ownerId: ownerId));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +66,7 @@ class _BottomNavState extends State<BottomNav> {
           ],
         ),
 
-        body: _screens[_currentPageIndex],
+        body: IndexedStack(index: _currentPageIndex, children: _screens),
       ),
     );
   }

@@ -40,6 +40,8 @@ void _initAuth() {
     // Register grocery usecase
     ..registerFactory(() => CreateGrocery(serviceLocator()))
     ..registerFactory(() => GetAllUserGroceries(serviceLocator()))
+    ..registerFactory(() => DeleteAllCompletedGroceries(serviceLocator()))
+    ..registerFactory(() => UpdateGroceryStatusById(serviceLocator()))
     // Register auth cubit
     ..registerLazySingleton(
       () => AuthCubit(
@@ -54,6 +56,8 @@ void _initAuth() {
       () => GroceryBloc(
         createGrocery: serviceLocator(),
         getAllUserGroceries: serviceLocator(),
+        deleteAllCompletedGroceries: serviceLocator(),
+        updateGroceryStatusById: serviceLocator(),
       ),
     );
 }

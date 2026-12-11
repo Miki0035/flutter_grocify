@@ -9,10 +9,13 @@ abstract class GroceryRemoteDatasource {
     required int quantity,
     required String category,
     required String priority,
+    required String status,
     required String ownerId,
   });
 
   Future<List<GroceryModel>> getAllUserGroceries({required String ownerId});
+  Future<void> deleteAllUserCompletedGroceries({required String ownerId});
+  Future<void> updateGroceryStatusById({required String id});
 }
 
 class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
@@ -26,6 +29,7 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
     required int quantity,
     required String category,
     required String priority,
+    required String status,
     required String ownerId,
   }) async {
     try {
@@ -38,6 +42,7 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
           "quantity": quantity,
           "category": category,
           "priority": priority,
+          "status": status,
           "owner_id": ownerId,
         },
       );
@@ -63,6 +68,48 @@ class GroceryRemoteDataSourceImpl implements GroceryRemoteDatasource {
           .toList();
 
       return listGroceryModel;
+    } on AppwriteException catch (_) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteAllUserCompletedGroceries({
+    required String ownerId,
+  }) async {
+    try {
+      final allCompleteGroceries = await db.listRows(
+        databaseId: Env.databaseId,
+        tableId: Env.tableId,
+        queries: [
+          Query.equal('owner_id', ownerId),
+          Query.equal('status', 'completed'),
+        ],
+      );
+
+      await Future.wait(
+        allCompleteGroceries.rows.map((grocery) {
+          return db.deleteRow(
+            databaseId: Env.databaseId,
+            tableId: Env.tableId,
+            rowId: grocery.$id,
+          );
+        }),
+      );
+    } on AppwriteException catch (_) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> updateGroceryStatusById({required String id}) async {
+    try {
+      await db.updateRow(
+        databaseId: Env.databaseId,
+        tableId: Env.tableId,
+        rowId: id,
+        data: {'status': 'completed'},
+      );
     } on AppwriteException catch (_) {
       rethrow;
     }

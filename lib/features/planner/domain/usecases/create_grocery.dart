@@ -14,6 +14,7 @@ class CreateGrocery {
       category: params.category,
       priority: params.priority,
       ownerId: params.ownerId,
+      status: params.status,
     );
   }
 }

@@ -13,6 +13,7 @@ final class GroceryCreate extends GroceryEvent {
   final String category;
   final int quantity;
   final String priority;
+  final String status;
   final String ownerId;
 
   const GroceryCreate({
@@ -21,12 +22,27 @@ final class GroceryCreate extends GroceryEvent {
     required this.quantity,
     required this.priority,
     required this.ownerId,
+    required this.status,
   });
 }
 
-// Getting all grocery
+// Fetching grocery
 final class GroceryGetAllGroceries extends GroceryEvent {
   final String ownerId;
 
   const GroceryGetAllGroceries({required this.ownerId});
+}
+
+// Deleting completed grocery
+final class GroceryDeleteAllCompletedGroceries extends GroceryEvent {
+  final String ownerId;
+
+  const GroceryDeleteAllCompletedGroceries({required this.ownerId});
+}
+
+// Updating grocery status
+final class GroceryUpdateUserGroceryStatus extends GroceryEvent {
+  final String id;
+
+  const GroceryUpdateUserGroceryStatus({required this.id});
 }

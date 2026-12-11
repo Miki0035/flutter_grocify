@@ -17,7 +17,7 @@ class GInsightProgressIndicator extends StatelessWidget {
 
   final String type;
   final String amount;
-  final double value;
+  final num value;
 
   final Color progressColor;
   final Color? amountColor;
@@ -62,7 +62,7 @@ class GInsightProgressIndicator extends StatelessWidget {
             ),
             SizedBox(height: 12),
             LinearProgressIndicator(
-              value: value,
+              value: value.toDouble(),
               color: progressColor,
               borderRadius: .circular(50),
               minHeight: 10,

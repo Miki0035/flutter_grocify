@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
+import 'package:grocify/core/utils/show_snackbar.dart';
+import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:grocify/features/auth/presentation/bloc/auth_state.dart';
+import 'package:grocify/features/auth/presentation/screens/login_screen.dart';
 
 class GInsightUserInfo extends StatelessWidget {
-  const GInsightUserInfo({super.key});
-
+  const GInsightUserInfo({
+    super.key,
+    required this.username,
+    required this.email,
+  });
+  final String username;
+  final String email;
   @override
   Widget build(BuildContext context) {
     final surface = Theme.of(context).colorScheme.surface;
@@ -18,7 +28,7 @@ class GInsightUserInfo extends StatelessWidget {
       decoration: BoxDecoration(
         color: surface,
         border: .all(color: outlineVariant),
-        borderRadius: .circular(20),
+        borderRadius: .circular(20), //
       ),
       child: Row(
         mainAxisAlignment: .spaceBetween,
@@ -63,7 +73,7 @@ class GInsightUserInfo extends StatelessWidget {
                     SizedBox(height: 4),
 
                     Text(
-                      'Mikiyas Kebede',
+                      username,
                       style: TextStyle(
                         fontWeight: .w600,
                         fontSize: GSize.fontLg,
@@ -72,7 +82,7 @@ class GInsightUserInfo extends StatelessWidget {
                     SizedBox(height: 4),
 
                     Text(
-                      'testemail@gmail.com',
+                      email,
                       style: TextStyle(
                         fontSize: GSize.fontSm,
                         color: onSurface,
@@ -85,15 +95,44 @@ class GInsightUserInfo extends StatelessWidget {
           ),
 
           // LOGOUT BUTTON
-          IconButton(
-            onPressed: () {},
-            iconSize: GSize.iconMd,
-            style: IconButton.styleFrom(
-              backgroundColor: iconBgColor,
-              shape: RoundedRectangleBorder(borderRadius: .circular(8)),
-              minimumSize: Size(32, 32),
-            ),
-            icon: Icon(Icons.logout, color: GrocifyLightColors.darkRed),
+          BlocConsumer<AuthCubit, AuthState>(
+            listener: (context, state) {
+              if (state.status == AuthStatus.failure) {
+                GSnackbar.error(
+                  context,
+                  state.errorMessage ??
+                      'Something went wrong, please try again',
+                );
+              } else if (state.status == AuthStatus.unauthenticated) {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => LoginScreen()),
+                  (route) => false,
+                );
+              }
+            },
+            builder: (context, state) {
+              return IconButton(
+                onPressed: () {
+                  context.read<AuthCubit>().logout();
+                },
+                iconSize: GSize.iconMd,
+                style: IconButton.styleFrom(
+                  backgroundColor: iconBgColor,
+                  shape: RoundedRectangleBorder(borderRadius: .circular(8)),
+                  minimumSize: Size(32, 32),
+                ),
+                icon: state.status == AuthStatus.loading
+                    ? CircularProgressIndicator(
+                        color: onSurface,
+                        constraints: BoxConstraints(
+                          minWidth: GSize.iconLg,
+                          minHeight: GSize.iconLg,
+                        ),
+                      )
+                    : Icon(Icons.logout, color: GrocifyLightColors.darkRed),
+              );
+            },
           ),
         ],
       ),

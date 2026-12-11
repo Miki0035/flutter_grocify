@@ -4,7 +4,16 @@ import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/features/planner/presentation/widgets/activity_card.dart';
 
 class GPlannerBanner extends StatelessWidget {
-  const GPlannerBanner({super.key});
+  const GPlannerBanner({
+    super.key,
+    required this.pending,
+    required this.highPriority,
+    required this.total,
+  });
+
+  final int pending;
+  final int highPriority;
+  final int total;
 
   @override
   Widget build(BuildContext context) {
@@ -80,10 +89,10 @@ class GPlannerBanner extends StatelessWidget {
           Row(
             spacing: 8,
             children: [
-              GActivityCard(type: 'PENDING', amount: 5),
-              GActivityCard(type: 'HIGH PRIORITY', amount: 3),
+              GActivityCard(type: 'PENDING', amount: pending),
+              GActivityCard(type: 'HIGH PRIORITY', amount: highPriority),
 
-              GActivityCard(type: 'UNITS', amount: 25),
+              GActivityCard(type: 'UNITS', amount: total),
             ],
           ),
         ],

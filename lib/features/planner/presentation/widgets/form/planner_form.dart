@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/colors.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
@@ -79,10 +80,11 @@ class _GPlanFormState extends State<GPlanForm> {
       context.read<GroceryBloc>().add(
         GroceryCreate(
           name: name,
-          category: selectedCategory.value,
+          category: selectedCategory.value.toLowerCase(),
           quantity: quantity,
-          priority: selectedPriority.value,
+          priority: selectedPriority.value.toLowerCase(),
           ownerId: ownerId,
+          status: "pending",
         ),
       );
     }
@@ -123,18 +125,19 @@ class _GPlanFormState extends State<GPlanForm> {
 
     return BlocConsumer<GroceryBloc, GroceryState>(
       listener: (context, state) {
-        if (state is GroceryCreateFailure) {
-          GSnackbar.error(context, state.message);
-        } else if (state is GroceryCreateSuccess) {
+        if (state.errorMessage != null) {
+          GSnackbar.error(context, state.errorMessage!);
+        } else if (state.successMessage != null) {
           GSnackbar.success(context, "Grocery item created");
           itemNameController.clear();
           quantityController.clear();
+          final ownerId = context.read<AuthCubit>().state.user!.id;
+          context.read<GroceryBloc>().add(
+            GroceryGetAllGroceries(ownerId: ownerId),
+          );
         }
       },
       builder: (context, state) {
-        if (state is GroceryLoading) {
-          return Center(child: CircularProgressIndicator(color: onSurface));
-        }
         return Form(
           key: formKey,
           child: Container(
@@ -326,14 +329,20 @@ class _GPlanFormState extends State<GPlanForm> {
                       padding: .symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(borderRadius: .circular(8)),
                     ),
-                    child: Text(
-                      'Create',
-                      style: TextStyle(
-                        color: selectedTextColor,
-                        fontWeight: .w600,
-                        letterSpacing: 0.9,
-                      ),
-                    ),
+                    child: state.isCreating
+                        ? SizedBox(
+                            width: GSize.iconLg,
+                            height: GSize.iconLg,
+                            child: GLoader(),
+                          )
+                        : Text(
+                            'Create',
+                            style: TextStyle(
+                              color: selectedTextColor,
+                              fontWeight: .w600,
+                              letterSpacing: 0.9,
+                            ),
+                          ),
                   ),
                 ),
               ],

@@ -6,3 +6,11 @@ SeverityLevel getSeverityLevel({required String priority}) {
     orElse: () => SeverityLevel.low,
   );
 }
+
+double calculateCompletionRate({required int completed, required int pending}) {
+  final int total = completed + pending;
+  if (total <= 0) {
+    return 0.0;
+  }
+  return (completed / total).clamp(0.0, 1.0).toDouble();
+}
