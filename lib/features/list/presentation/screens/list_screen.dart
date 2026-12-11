@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
 import 'package:grocify/features/list/presentation/widgets/banner_card.dart';
