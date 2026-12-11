@@ -4,6 +4,7 @@ import 'package:grocify/core/common/widgets/loader.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
 import 'package:grocify/features/list/presentation/widgets/banner_card.dart';
+import 'package:grocify/features/list/presentation/widgets/grocery_list_skeleton.dart';
 import 'package:grocify/features/list/presentation/widgets/item_card.dart';
 import 'package:grocify/features/planner/presentation/bloc/grocery_bloc.dart';
 
@@ -41,7 +42,7 @@ class _ListScreenState extends State<ListScreen> {
 
             // Still loading
             if (!state.hasLoadedGroceries) {
-              return Center(child: GLoader());
+              return GroceryListSkeleton();
             }
 
             if (totalPending.isEmpty) {
