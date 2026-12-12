@@ -91,51 +91,6 @@ class PlannerScreen extends StatelessWidget {
                   GPlanForm(),
                 ],
               );
-
-              // return Column(
-              //   children: [
-              //     GPlannerBanner(pending: 0, highPriority: 0, total: 0),
-
-              //     // IMAGE CONTAINER
-              //     SizedBox(height: 24),
-
-              //     ClipRRect(
-              //       borderRadius: .circular(24),
-              //       child: Image.asset(GImages.groceries, fit: .cover),
-              //     ),
-
-              //     SizedBox(height: 24),
-
-              //     Row(
-              //       children: [
-              //         DefaultTextStyle(
-              //           style: TextStyle(color: onSurface),
-              //           child: Column(
-              //             crossAxisAlignment: .start,
-              //             children: [
-              //               Text(
-              //                 'BUILD YOUR LIST',
-              //                 style: TextStyle(
-              //                   fontSize: GSize.fontMd,
-              //                   letterSpacing: 1.1,
-              //                   fontWeight: .w900,
-              //                 ),
-              //               ),
-              //               SizedBox(height: 8),
-              //               Text(
-              //                 'Add Items with the right quality, category and urgency.',
-              //               ),
-              //             ],
-              //           ),
-              //         ),
-              //       ],
-              //     ),
-
-              //     SizedBox(height: 16),
-
-              //     GPlanForm(),
-              //   ],
-              // );
             },
           ),
         ),
