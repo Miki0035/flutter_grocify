@@ -41,6 +41,7 @@ dependencies:
   appwrite: 28.0.0
   get_it: ^9.3.0
   equatable: ^3.0.0
+  shimmer: ^3.0.0
 
 dev_dependencies:
   flutter_test:
