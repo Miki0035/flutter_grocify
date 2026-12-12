@@ -39,7 +39,7 @@ check it out 😮 and let me know what you think.
 
 👉 **Inventory Management**: allowing users to create , view and delete completed groceries.
 
-👉 **Insight**: provid valuable insight on completion rate of the different types of groceries
+👉 **Insights**: Provides valuable insights into the completion rates across different grocery categories.
 
 
 ## <a name="quick-start"> 🤸 Quick Start </a>
