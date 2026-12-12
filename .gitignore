@@ -44,6 +44,9 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Android key
+/android/key.properties
+
 
 # Env
 .env
