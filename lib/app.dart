@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grocify/core/common/widgets/bottom_nav.dart';
+import 'package:grocify/features/grocery/presentation/bottom_nav.dart';
 import 'package:grocify/core/themes/theme.dart';
 import 'package:grocify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:grocify/features/auth/presentation/bloc/auth_state.dart';

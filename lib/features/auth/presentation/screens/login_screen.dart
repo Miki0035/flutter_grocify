@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grocify/core/common/widgets/bottom_nav.dart';
+import 'package:grocify/features/grocery/presentation/bottom_nav.dart';
 import 'package:grocify/core/constants/images.dart';
 import 'package:grocify/core/constants/sizes.dart';
 import 'package:grocify/core/utils/show_snackbar.dart';
