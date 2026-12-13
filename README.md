@@ -1,4 +1,4 @@
-# Groify
+# Grocify
 
 <div align="center">
 
